@@ -1,0 +1,5 @@
+{
+    # Shared bootstrap for the multi-app Hiring HQ VPS.
+}
+
+import /etc/caddy/sites/*.caddy

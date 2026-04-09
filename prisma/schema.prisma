@@ -1,0 +1,1332 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  admin
+  reviewer
+}
+
+enum Platform {
+  meta
+  google
+  both
+  amazon
+  quick_commerce
+}
+
+enum Level {
+  junior
+  senior
+}
+
+enum Source {
+  linkedin
+  referral
+  cold_outreach
+  job_board
+  manual_link
+  other
+}
+
+enum RoleStatus {
+  open
+  paused
+  closed
+}
+
+enum EmailStatus {
+  sent
+  failed
+}
+
+enum EmailQueueStatus {
+  pending
+  approved
+  sent
+  failed
+  cancelled
+}
+
+enum CandidateMessageDirection {
+  inbound
+  outbound
+}
+
+enum MonicaReviewJobStatus {
+  pending
+  running
+  completed
+  failed
+  cancelled
+}
+
+enum MonicaReviewTrigger {
+  application_received
+  manual_rerun
+}
+
+enum MonicaInboxJobStatus {
+  pending
+  running
+  completed
+  failed
+  cancelled
+}
+
+enum AssessmentVersionStatus {
+  draft
+  published
+  archived
+}
+
+enum AssessmentInviteType {
+  candidate_specific
+  generic
+}
+
+enum AssessmentInviteUseStatus {
+  claimed
+  started
+  completed
+  expired
+  abandoned
+}
+
+enum AssessmentAttemptStatus {
+  not_started
+  precheck_in_progress
+  in_progress
+  interrupted
+  completed
+  processing
+  failed
+  abandoned
+}
+
+enum AssessmentAttemptReviewStatus {
+  pending_packet
+  ready_for_review
+  passed
+  failed
+}
+
+enum AssessmentAttemptJobType {
+  finalize_transcript
+  finalize_media
+  run_evaluation
+  generate_review_packet
+  purge_media
+}
+
+enum AssessmentInterviewSessionStatus {
+  active
+  reconnecting
+  completed
+  expired
+}
+
+enum AssessmentDecision {
+  pass
+  fail
+}
+
+model User {
+  id                  String    @id @default(uuid())
+  email               String    @unique
+  name                String
+  password            String
+  passwordResetToken  String?   @unique
+  passwordResetExpiry DateTime?
+  role                UserRole  @default(reviewer)
+  createdAt           DateTime  @default(now())
+
+  updatedTemplates          EmailTemplate[]
+  assessmentMediaAccessLogs AssessmentMediaAccessLog[] @relation("MediaAccessViewer")
+  assessmentReviewDecisions AssessmentReviewDecision[] @relation("AssessmentDecisionActor")
+
+  @@map("users")
+}
+
+model Role {
+  id               String     @id @default(uuid())
+  title            String
+  platform         Platform?
+  level            Level
+  location         String
+  salaryMin        Int
+  salaryMax        Int
+  description      String
+  requirements     String
+  pageIntro        String?
+  kraText          String?
+  requirementsText String?
+  whyJoinText      String?
+  growthPathText   String?
+  compensationText String?
+  workModeText     String?
+  headcount        Int
+  filledCount      Int        @default(0)
+  interviewLink    String?
+  auditAssignmentTemplateKey String?
+  status           RoleStatus @default(open)
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+  candidates           Candidate[]
+  assessmentsAsDefault Assessment[] @relation("AssessmentDefaultRole")
+  @@map("roles")
+}
+
+model Candidate {
+  id                  String   @id @default(uuid())
+  email               String
+  firstName           String
+  lastName            String
+  phone               String
+  platform            Platform?
+  level               Level
+  currentCompany      String?
+  currentLocation     String
+  willingToRelocate   Boolean  @default(false)
+  totalExperience     String
+  relevantExperience  String?
+  hasAgencyExperience Boolean  @default(false)
+  hasNicheExperience  Boolean  @default(false)
+  currentCtc          String?
+  expectedCtc         String
+  noticePeriod        String?
+  linkedinUrl         String?
+  portfolioUrl        String?
+  resumePath          String
+  resumeOriginalName  String
+  source              Source   @default(other)
+  referredBy          String?
+  coverNote           String?
+  roleId              String?
+
+  stage           String    @default("applied")
+  stageUpdatedAt  DateTime  @default(now())
+  rejectedAt      DateTime?
+  rejectedStage   String?
+  rejectionReason String?
+  publicStatusTokenVersion   Int      @default(1)
+  publicStatusTokenHash      String?  @unique
+  publicStatusTokenIssuedAt  DateTime?
+  publicStatusTokenRevokedAt DateTime?
+
+  monicaScore             Int?
+  monicaEvaluation        Json?
+  scoredAt                DateTime?
+  resumeFingerprint       String?
+  scoredResumeFingerprint String?
+
+  interviewLink        String?
+  interviewSentAt      DateTime?
+  interviewRemindedAt  DateTime?
+  interviewCompletedAt DateTime?
+  interviewNotes       String?
+
+  ziaCallScheduledAt DateTime?
+  ziaCallLink        String?
+  ziaCallCompletedAt DateTime?
+  ziaFeedback        String?
+
+  founderCallScheduledAt DateTime?
+  founderCallLink        String?
+  founderCallCompletedAt DateTime?
+  founderCall2ScheduledAt DateTime?
+  founderCall2Link        String?
+  founderCall2CompletedAt DateTime?
+
+  technicalReviewerSlug      String?
+  technicalReviewScheduledAt DateTime?
+  technicalReviewLink        String?
+  technicalReviewCompletedAt DateTime?
+
+  ndaSentAt          DateTime?
+  ndaSignedAt        DateTime?
+  ndaSlackNotifiedAt DateTime?
+  auditBrand          String?
+  auditBrandUrl       String?
+  auditSentAt         DateTime?
+  auditDeadline       DateTime?
+  auditSubmittedAt    DateTime?
+  auditFeedback       String?
+  auditSubmissionLink String?
+
+  offerSentAt     DateTime?
+  offerDetails    Json?
+  offerAcceptedAt DateTime?
+
+  backgroundVerificationRequestedAt           DateTime?
+  backgroundVerificationSubmittedAt           DateTime?
+  backgroundVerificationPayslipsVerifiedAt    DateTime?
+  backgroundVerificationCompletedAt           DateTime?
+  backgroundVerificationCandidateFollowedUpAt DateTime?
+
+  emailThreadId        String?
+  lastInboundMessageAt DateTime?
+  lastInboundMessageId String?
+  needsResponse        Boolean   @default(false)
+
+  humanNotes String?
+  deletedAt  DateTime?
+  deletedBy  String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  emailLogs              EmailLog[]
+  stageHistory           StageHistory[]
+  emailQueue             EmailQueue[]
+  emailMessages          CandidateEmailMessage[]
+  emailAttachments       CandidateEmailAttachment[]
+  replyDrafts            CandidateReplyDraft[]
+  veloxEvents            VeloxHireEvent[]
+  bookedSlots            BookedSlot[]
+  monicaReviewJobs       MonicaReviewJob[]
+  monicaInboxJobs        MonicaInboxJob[]
+  monicaMemories         MonicaMemory[]
+  monicaCalibrations     MonicaCalibration[]
+  monicaPendingActions   MonicaPendingAction[]
+  assessmentInviteUses   AssessmentInviteUse[]
+  assessmentAttempts     AssessmentAttempt[]
+  role                   Role?                            @relation(fields: [roleId], references: [id], onDelete: SetNull)
+  ndaRecord              CandidateNda?
+  backgroundVerification CandidateBackgroundVerification?
+  auditSubmission        CandidateAuditSubmission?
+
+  @@index([stage])
+  @@index([deletedAt])
+  @@index([stage, deletedAt])
+  @@index([platform])
+  @@index([level])
+  @@index([roleId])
+  @@index([createdAt])
+  @@index([email])
+  @@index([emailThreadId])
+  @@index([needsResponse])
+  @@index([ndaSignedAt, ndaSlackNotifiedAt])
+  @@index([publicStatusTokenRevokedAt])
+  @@map("candidates")
+}
+
+model CandidateNda {
+  id               String    @id @default(uuid())
+  candidateId      String    @unique
+  token            String?
+  tokenHash        String?   @unique
+  tokenExpiresAt   DateTime
+  tokenUsedAt      DateTime?
+  renderedHtml     String
+  signedPdfPath    String?
+  acceptedName     String?
+  auditAccessEmail String?
+  acceptedAt       DateTime?
+  acceptedIp       String?
+  acceptedUserAgent String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  candidate        Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@index([tokenUsedAt, tokenExpiresAt])
+  @@map("candidate_nda")
+}
+
+model Assessment {
+  id               String   @id @default(uuid())
+  name             String
+  defaultRoleId    String?
+  slug             String   @unique
+  isActive         Boolean  @default(true)
+  allowGenericLink Boolean  @default(false)
+  createdBy        String?
+  updatedBy        String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  defaultRole  Role?               @relation("AssessmentDefaultRole", fields: [defaultRoleId], references: [id], onDelete: SetNull)
+  versions     AssessmentVersion[]
+  invites      AssessmentInvite[]
+
+  @@index([defaultRoleId])
+  @@index([isActive])
+  @@map("assessments")
+}
+
+model AssessmentVersion {
+  id                     String                  @id @default(uuid())
+  assessmentId           String
+  versionNumber          Int
+  status                 AssessmentVersionStatus @default(draft)
+  introQuestionCount     Int
+  followUpMode           String
+  followUpMaxPerQuestion Int                     @default(1)
+  totalDurationMinutes   Int
+  promptConfig           Json
+  publishedAt            DateTime?
+  createdBy              String?
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @updatedAt
+
+  assessment         Assessment            @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  skills             AssessmentSkill[]
+  pinnedByInvites    AssessmentInvite[]    @relation("PinnedAssessmentVersion")
+  resolvedInviteUses AssessmentInviteUse[] @relation("ResolvedAssessmentVersion")
+  attempts           AssessmentAttempt[]
+
+  @@unique([assessmentId, versionNumber])
+  @@unique([id, assessmentId])
+  @@index([assessmentId, status])
+  @@map("assessment_versions")
+}
+
+model AssessmentSkill {
+  id                  String @id @default(uuid())
+  assessmentVersionId String
+  name                String
+  displayOrder        Int
+  difficulty          String
+  timeLimitMinutes    Int
+  rubric              Json
+
+  assessmentVersion  AssessmentVersion        @relation(fields: [assessmentVersionId], references: [id], onDelete: Cascade)
+  questions          AssessmentQuestion[]
+  attemptEvaluations AttemptSkillEvaluation[]
+  attemptQuestions   AttemptQuestion[]
+
+  @@unique([assessmentVersionId, displayOrder])
+  @@index([assessmentVersionId])
+  @@map("assessment_skills")
+}
+
+model AssessmentQuestion {
+  id                String  @id @default(uuid())
+  assessmentSkillId String
+  questionText      String
+  displayOrder      Int
+  isActive          Boolean @default(true)
+
+  assessmentSkill AssessmentSkill @relation(fields: [assessmentSkillId], references: [id], onDelete: Cascade)
+
+  @@unique([assessmentSkillId, displayOrder])
+  @@index([assessmentSkillId, isActive])
+  @@map("assessment_questions")
+}
+
+model AssessmentInvite {
+  id                        String               @id @default(uuid())
+  assessmentId              String
+  pinnedAssessmentVersionId String?
+  type                      AssessmentInviteType
+  tokenHash                 String               @unique
+  tokenLastFour             String
+  sourceLabel               String?
+  allowReuse                Boolean              @default(false)
+  maxUses                   Int?
+  expiresAt                 DateTime?
+  revokedAt                 DateTime?
+  createdBy                 String?
+  createdAt                 DateTime             @default(now())
+  updatedAt                 DateTime             @updatedAt
+
+  assessment              Assessment            @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  pinnedAssessmentVersion AssessmentVersion?    @relation("PinnedAssessmentVersion", fields: [pinnedAssessmentVersionId, assessmentId], references: [id, assessmentId], onDelete: Restrict)
+  inviteUses              AssessmentInviteUse[]
+  attempts                AssessmentAttempt[]
+
+  @@unique([id, assessmentId])
+  @@index([assessmentId, type])
+  @@index([pinnedAssessmentVersionId])
+  @@index([revokedAt, expiresAt])
+  @@map("assessment_invites")
+}
+
+model AssessmentInviteUse {
+  id                          String                    @id @default(uuid())
+  assessmentInviteId          String
+  assessmentId                String
+  resolvedAssessmentVersionId String
+  candidateId                 String
+  assessmentAttemptId         String                    @unique
+  claimedAt                   DateTime                  @default(now())
+  status                      AssessmentInviteUseStatus @default(claimed)
+
+  assessmentInvite          AssessmentInvite  @relation(fields: [assessmentInviteId, assessmentId], references: [id, assessmentId], onDelete: Cascade)
+  resolvedAssessmentVersion AssessmentVersion @relation("ResolvedAssessmentVersion", fields: [resolvedAssessmentVersionId, assessmentId], references: [id, assessmentId], onDelete: Restrict)
+  candidate                 Candidate         @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  assessmentAttempt         AssessmentAttempt @relation(fields: [assessmentAttemptId], references: [id], onDelete: Cascade)
+
+  @@index([assessmentInviteId, status])
+  @@index([assessmentId, claimedAt])
+  @@index([candidateId, claimedAt])
+  @@index([resolvedAssessmentVersionId])
+  @@map("assessment_invite_uses")
+}
+
+model AssessmentAttempt {
+  id                   String                        @id @default(uuid())
+  assessmentId         String
+  assessmentVersionId  String
+  assessmentInviteId   String
+  candidateId          String
+  status               AssessmentAttemptStatus       @default(not_started)
+  startedAt            DateTime?
+  completedAt          DateTime?
+  totalDurationSeconds Int?
+  overallScore         Int?
+  technicalScore       Int?
+  communicationScore   Int?
+  summaryText          String?
+  improvementAreasText String?
+  redFlagsText         String?
+  reviewStatus         AssessmentAttemptReviewStatus @default(pending_packet)
+  sourceType           String
+  proctoringScore      Int?
+  createdAt            DateTime                      @default(now())
+  updatedAt            DateTime                      @updatedAt
+
+  assessmentVersion  AssessmentVersion             @relation(fields: [assessmentVersionId, assessmentId], references: [id, assessmentId], onDelete: Restrict)
+  assessmentInvite   AssessmentInvite              @relation(fields: [assessmentInviteId, assessmentId], references: [id, assessmentId], onDelete: Restrict)
+  candidate          Candidate                     @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  inviteUse          AssessmentInviteUse?
+  questions          AttemptQuestion[]
+  transcriptChunks   AttemptTranscriptChunk[]
+  transcriptSegments AttemptTranscriptSegment[]
+  media              AttemptMedia[]
+  proctoringEvents   AttemptProctoringEvent[]
+  skillEvaluations   AttemptSkillEvaluation[]
+  candidateSnapshot  AttemptCandidateSnapshot?
+  evaluationRuns     AssessmentEvaluationRun[]
+  consentRecords     AssessmentConsentRecord[]
+  mediaRetentionJobs AssessmentMediaRetentionJob[]
+  mediaAccessLogs    AssessmentMediaAccessLog[]
+  jobs               AssessmentAttemptJob[]
+  interviewSession   AssessmentInterviewSession?
+  reviewDecision     AssessmentReviewDecision?
+
+  @@unique([id, assessmentId, candidateId])
+  @@index([assessmentId, status])
+  @@index([candidateId, status])
+  @@index([reviewStatus, completedAt])
+  @@index([assessmentVersionId])
+  @@index([assessmentInviteId])
+  @@map("assessment_attempts")
+}
+
+model AttemptQuestion {
+  id                  String    @id @default(uuid())
+  assessmentAttemptId String
+  sourceType          String
+  assessmentSkillId   String?
+  parentQuestionId    String?
+  questionText        String
+  askedAt             DateTime
+  responseStartedAt   DateTime?
+  responseEndedAt     DateTime?
+  transcriptSnippet   String?
+  score               Int?
+  evaluatorNotes      String?
+
+  assessmentAttempt AssessmentAttempt            @relation(fields: [assessmentAttemptId], references: [id], onDelete: Cascade)
+  assessmentSkill   AssessmentSkill?             @relation(fields: [assessmentSkillId], references: [id], onDelete: SetNull)
+  parentQuestion    AttemptQuestion?             @relation("AttemptQuestionFollowUp", fields: [parentQuestionId, assessmentAttemptId], references: [id, assessmentAttemptId], onDelete: Restrict)
+  followUpQuestions AttemptQuestion[]            @relation("AttemptQuestionFollowUp")
+  evidences         AttemptQuestionEvidence[]
+  activeSession     AssessmentInterviewSession[] @relation("CurrentSessionQuestion")
+
+  @@unique([id, assessmentAttemptId])
+  @@index([assessmentAttemptId, askedAt])
+  @@index([assessmentSkillId])
+  @@index([parentQuestionId])
+  @@map("attempt_questions")
+}
+
+model AttemptQuestionEvidence {
+  id                  String  @id @default(uuid())
+  assessmentAttemptId String
+  attemptQuestionId   String
+  transcriptChunkId   String?
+  mediaId             String?
+  proctoringEventId   String?
+  evidenceType        String
+  startOffsetMs       Int?
+  endOffsetMs         Int?
+  notes               String?
+
+  attemptQuestion AttemptQuestion         @relation(fields: [attemptQuestionId, assessmentAttemptId], references: [id, assessmentAttemptId], onDelete: Cascade)
+  transcriptChunk AttemptTranscriptChunk? @relation(fields: [transcriptChunkId, assessmentAttemptId], references: [id, assessmentAttemptId], onDelete: Restrict)
+  media           AttemptMedia?           @relation(fields: [mediaId, assessmentAttemptId], references: [id, assessmentAttemptId], onDelete: Restrict)
+  proctoringEvent AttemptProctoringEvent? @relation(fields: [proctoringEventId, assessmentAttemptId], references: [id, assessmentAttemptId], onDelete: Restrict)
+
+  @@index([assessmentAttemptId])
+  @@index([attemptQuestionId])
+  @@index([transcriptChunkId])
+  @@index([mediaId])
+  @@index([proctoringEventId])
+  @@map("attempt_question_evidence")
+}
+
+model AttemptTranscriptChunk {
+  id                  String  @id @default(uuid())
+  assessmentAttemptId String
+  speaker             String
+  text                String
+  startedAtMs         Int
+  endedAtMs           Int
+  sequenceNumber      Int
+  isFinal             Boolean @default(false)
+
+  assessmentAttempt AssessmentAttempt         @relation(fields: [assessmentAttemptId], references: [id], onDelete: Cascade)
+  evidenceLinks     AttemptQuestionEvidence[]
+
+  @@unique([id, assessmentAttemptId])
+  @@unique([assessmentAttemptId, sequenceNumber])
+  @@index([assessmentAttemptId, startedAtMs])
+  @@map("attempt_transcript_chunks")
+}
+
+model AttemptTranscriptSegment {
+  id                  String @id @default(uuid())
+  assessmentAttemptId String
+  speaker             String
+  text                String
+  startOffsetMs       Int
+  endOffsetMs         Int
+  firstChunkSequence  Int
+  lastChunkSequence   Int
+  status              String
+
+  assessmentAttempt AssessmentAttempt @relation(fields: [assessmentAttemptId], references: [id], onDelete: Cascade)
+
+  @@index([assessmentAttemptId, startOffsetMs])
+  @@index([assessmentAttemptId, firstChunkSequence, lastChunkSequence])
+  @@map("attempt_transcript_segments")
+}
+
+model AttemptMedia {
+  id                  String   @id @default(uuid())
+  assessmentAttemptId String
+  type                String
+  storagePath         String
+  mimeType            String
+  capturedAt          DateTime
+  metadata            Json?
+
+  assessmentAttempt AssessmentAttempt          @relation(fields: [assessmentAttemptId], references: [id], onDelete: Cascade)
+  evidenceLinks     AttemptQuestionEvidence[]
+  screenshotEvents  AttemptProctoringEvent[]   @relation("ProctoringEventScreenshot")
+  accessLogs        AssessmentMediaAccessLog[]
+
+  @@unique([id, assessmentAttemptId])
+  @@index([assessmentAttemptId, type])
+  @@map("attempt_media")
+}
+
+model AttemptProctoringEvent {
+  id                  String   @id @default(uuid())
+  assessmentAttemptId String
+  eventType           String
+  severity            String
+  detectedAt          DateTime
+  details             Json?
+  screenshotMediaId   String?
+
+  assessmentAttempt AssessmentAttempt         @relation(fields: [assessmentAttemptId], references: [id], onDelete: Cascade)
+  screenshotMedia   AttemptMedia?             @relation("ProctoringEventScreenshot", fields: [screenshotMediaId, assessmentAttemptId], references: [id, assessmentAttemptId], onDelete: Restrict)
+  evidenceLinks     AttemptQuestionEvidence[]
+
+  @@unique([id, assessmentAttemptId])
+  @@index([assessmentAttemptId, detectedAt])
+  @@index([screenshotMediaId])
+  @@map("attempt_proctoring_events")
+}
+
+model AttemptSkillEvaluation {
+  id                  String  @id @default(uuid())
+  assessmentAttemptId String
+  assessmentSkillId   String
+  technicalScore      Int?
+  summary             String?
+  strengths           String?
+  gaps                String?
+  rubricMatch         Json?
+  citationJson        Json?
+
+  assessmentAttempt AssessmentAttempt            @relation(fields: [assessmentAttemptId], references: [id], onDelete: Cascade)
+  assessmentSkill   AssessmentSkill              @relation(fields: [assessmentSkillId], references: [id], onDelete: Restrict)
+  criterionScores   AttemptSkillCriterionScore[]
+
+  @@unique([assessmentAttemptId, assessmentSkillId])
+  @@index([assessmentSkillId])
+  @@map("attempt_skill_evaluations")
+}
+
+model AttemptCandidateSnapshot {
+  id                  String   @id @default(uuid())
+  assessmentAttemptId String   @unique
+  firstName           String
+  lastName            String
+  email               String
+  phone               String
+  currentCompany      String?
+  currentLocation     String
+  totalExperience     String
+  expectedCtc         String
+  resumePath          String
+  resumeOriginalName  String
+  roleTitle           String?
+  platform            Platform
+  level               Level
+  snapshotJson        Json?
+
+  assessmentAttempt AssessmentAttempt @relation(fields: [assessmentAttemptId], references: [id], onDelete: Cascade)
+
+  @@map("attempt_candidate_snapshots")
+}
+
+model AssessmentEvaluationRun {
+  id                  String    @id @default(uuid())
+  assessmentAttemptId String
+  provider            String
+  model               String
+  promptVersion       String
+  inputVersionHash    String
+  startedAt           DateTime
+  completedAt         DateTime?
+  status              String
+  outputJson          Json?
+  errorMessage        String?
+
+  assessmentAttempt AssessmentAttempt @relation(fields: [assessmentAttemptId], references: [id], onDelete: Cascade)
+
+  @@index([assessmentAttemptId, startedAt])
+  @@index([status, startedAt])
+  @@map("assessment_evaluation_runs")
+}
+
+model AssessmentConsentRecord {
+  id                  String   @id @default(uuid())
+  assessmentAttemptId String
+  policyVersion       String
+  acceptedAt          DateTime
+  ipAddress           String?
+  userAgent           String?
+  acceptedCamera      Boolean  @default(false)
+  acceptedMic         Boolean  @default(false)
+  acceptedScreenShare Boolean  @default(false)
+  acceptedTranscript  Boolean  @default(false)
+  acceptedProctoring  Boolean  @default(false)
+
+  assessmentAttempt AssessmentAttempt @relation(fields: [assessmentAttemptId], references: [id], onDelete: Cascade)
+
+  @@index([assessmentAttemptId, acceptedAt])
+  @@map("assessment_consent_records")
+}
+
+model AssessmentMediaRetentionJob {
+  id                  String    @id @default(uuid())
+  assessmentAttemptId String
+  jobType             String
+  purgeAfter          DateTime
+  status              String
+  lockedAt            DateTime?
+  lockExpiresAt       DateTime?
+  completedAt         DateTime?
+  errorMessage        String?
+
+  assessmentAttempt AssessmentAttempt @relation(fields: [assessmentAttemptId], references: [id], onDelete: Cascade)
+
+  @@index([status, purgeAfter])
+  @@index([assessmentAttemptId])
+  @@map("assessment_media_retention_jobs")
+}
+
+model AssessmentMediaAccessLog {
+  id                  String   @id @default(uuid())
+  assessmentAttemptId String
+  mediaId             String
+  viewerUserId        String
+  action              String
+  occurredAt          DateTime @default(now())
+
+  assessmentAttempt AssessmentAttempt @relation(fields: [assessmentAttemptId], references: [id], onDelete: Cascade)
+  media             AttemptMedia      @relation(fields: [mediaId, assessmentAttemptId], references: [id, assessmentAttemptId], onDelete: Restrict)
+  viewerUser        User              @relation("MediaAccessViewer", fields: [viewerUserId], references: [id], onDelete: Restrict)
+
+  @@index([assessmentAttemptId, occurredAt])
+  @@index([mediaId, occurredAt])
+  @@map("assessment_media_access_logs")
+}
+
+model AttemptSkillCriterionScore {
+  id                       String  @id @default(uuid())
+  attemptSkillEvaluationId String
+  criterionKey             String
+  criterionLabel           String
+  score                    Int?
+  evidenceSummary          String?
+
+  attemptSkillEvaluation AttemptSkillEvaluation @relation(fields: [attemptSkillEvaluationId], references: [id], onDelete: Cascade)
+
+  @@index([attemptSkillEvaluationId])
+  @@map("attempt_skill_criterion_scores")
+}
+
+model AssessmentAttemptJob {
+  id                  String                   @id @default(uuid())
+  assessmentAttemptId String
+  jobType             AssessmentAttemptJobType
+  status              String
+  attemptCount        Int                      @default(0)
+  lockedAt            DateTime?
+  lockedBy            String?
+  lockExpiresAt       DateTime?
+  startedAt           DateTime?
+  completedAt         DateTime?
+  failedAt            DateTime?
+  errorMessage        String?
+  idempotencyKey      String                   @unique
+  createdAt           DateTime                 @default(now())
+  updatedAt           DateTime                 @updatedAt
+
+  assessmentAttempt AssessmentAttempt @relation(fields: [assessmentAttemptId], references: [id], onDelete: Cascade)
+
+  @@index([assessmentAttemptId, jobType])
+  @@index([status, lockExpiresAt, lockedAt])
+  @@map("assessment_attempt_jobs")
+}
+
+model AssessmentInterviewSession {
+  id                   String                           @id @default(uuid())
+  assessmentAttemptId  String                           @unique
+  sessionStatus        AssessmentInterviewSessionStatus @default(active)
+  currentPhase         String
+  currentQuestionIndex Int?
+  currentQuestionId    String?
+  followUpUsed         Boolean                          @default(false)
+  heartbeatAt          DateTime?
+  leaseOwner           String?
+  leaseExpiresAt       DateTime?
+  lastReconnectAt      DateTime?
+  lastClientEventAt    DateTime?
+  createdAt            DateTime                         @default(now())
+  updatedAt            DateTime                         @updatedAt
+
+  assessmentAttempt AssessmentAttempt @relation(fields: [assessmentAttemptId], references: [id], onDelete: Cascade)
+  currentQuestion   AttemptQuestion?  @relation("CurrentSessionQuestion", fields: [currentQuestionId, assessmentAttemptId], references: [id, assessmentAttemptId], onDelete: Restrict)
+
+  @@index([sessionStatus, heartbeatAt])
+  @@index([currentQuestionId])
+  @@map("assessment_interview_sessions")
+}
+
+model AssessmentReviewDecision {
+  id                  String             @id @default(uuid())
+  assessmentAttemptId String             @unique
+  decision            AssessmentDecision
+  reason              String?
+  reviewerNote        String?
+  decidedBy           String
+  decidedAt           DateTime           @default(now())
+
+  assessmentAttempt AssessmentAttempt @relation(fields: [assessmentAttemptId], references: [id], onDelete: Cascade)
+  decidedByUser     User              @relation("AssessmentDecisionActor", fields: [decidedBy], references: [id], onDelete: Restrict)
+
+  @@index([decision, decidedAt])
+  @@map("assessment_review_decisions")
+}
+
+model CandidateBackgroundVerification {
+  id                    String    @id @default(uuid())
+  candidateId           String    @unique
+  token                 String?
+  tokenHash             String?   @unique
+  tokenExpiresAt        DateTime
+  tokenUsedAt           DateTime?
+  consentAcceptedAt     DateTime?
+  submittedAt           DateTime?
+  payslipsVerifiedAt    DateTime?
+  completedAt           DateTime?
+  candidateFollowedUpAt DateTime?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  candidate  Candidate                      @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  references CandidateBackgroundReference[]
+  payslips   CandidateBackgroundPayslip[]
+
+  @@index([tokenUsedAt, tokenExpiresAt])
+  @@map("candidate_background_verification")
+}
+
+model CandidateBackgroundReference {
+  id             String    @id @default(uuid())
+  verificationId String
+  slot           Int
+  name           String
+  email          String
+  phone          String
+  relationship   String?
+  token          String?
+  tokenHash      String?   @unique
+  tokenExpiresAt DateTime
+  tokenUsedAt    DateTime?
+  inviteSentAt   DateTime?
+  responseDueAt  DateTime?
+  respondedAt    DateTime?
+  respondentName String?
+  respondentRoleCompany String?
+  workingRelationship   String?
+  workedTogetherDuration String?
+  directlyManagedCandidate Boolean?
+  reliabilityRating     Int?
+  ownershipRating       Int?
+  communicationRating   Int?
+  professionalismRating Int?
+  roleFitRating         Int?
+  strengths             String?
+  improvementAreas      String?
+  concerns              String?
+  rehireDecision        String?
+  rehireDetails         String?
+  comments       String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  verification CandidateBackgroundVerification @relation(fields: [verificationId], references: [id], onDelete: Cascade)
+
+  @@unique([verificationId, slot])
+  @@index([verificationId])
+  @@index([respondedAt, responseDueAt])
+  @@map("candidate_background_references")
+}
+
+model CandidateBackgroundPayslip {
+  id             String   @id @default(uuid())
+  verificationId String
+  filePath       String
+  originalName   String
+  uploadedAt     DateTime @default(now())
+
+  verification CandidateBackgroundVerification @relation(fields: [verificationId], references: [id], onDelete: Cascade)
+
+  @@index([verificationId])
+  @@map("candidate_background_payslips")
+}
+
+model CandidateAuditSubmission {
+  id             String    @id @default(uuid())
+  candidateId    String    @unique
+  tokenHash      String?   @unique
+  tokenExpiresAt DateTime
+  tokenUsedAt    DateTime?
+  submittedAt    DateTime?
+  notes          String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  candidate Candidate                @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  files     CandidateAuditFile[]
+
+  @@index([tokenExpiresAt])
+  @@map("candidate_audit_submissions")
+}
+
+model CandidateAuditFile {
+  id           String   @id @default(uuid())
+  submissionId String
+  filePath     String
+  originalName String
+  uploadedAt   DateTime @default(now())
+
+  submission CandidateAuditSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([submissionId])
+  @@map("candidate_audit_files")
+}
+
+model EmailTemplate {
+  id          String   @id @default(uuid())
+  templateKey String   @unique
+  name        String
+  description String
+  subject     String
+  bodyHtml    String
+  variables   Json
+  isDefault   Boolean  @default(true)
+  updatedAt   DateTime @updatedAt
+  updatedById String?
+
+  updatedBy User? @relation(fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@map("email_templates")
+}
+
+model EmailLog {
+  id           String      @id @default(uuid())
+  candidateId  String
+  templateKey  String
+  toEmail      String
+  subject      String
+  sentAt       DateTime    @default(now())
+  status       EmailStatus @default(sent)
+  errorMessage String?
+
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@index([candidateId])
+  @@index([candidateId, sentAt])
+  @@map("email_log")
+}
+
+model StageHistory {
+  id          String   @id @default(uuid())
+  candidateId String
+  fromStage   String?
+  toStage     String
+  changedBy   String
+  reason      String?
+  createdAt   DateTime @default(now())
+
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@index([candidateId])
+  @@index([candidateId, createdAt])
+  @@map("stage_history")
+}
+
+model MonicaReviewJob {
+  id            String                @id @default(uuid())
+  candidateId   String
+  status        MonicaReviewJobStatus @default(pending)
+  trigger       MonicaReviewTrigger
+  attemptCount  Int                   @default(0)
+  provider      String?
+  score         Int?
+  summary       String?
+  errorMessage  String?
+  lockedAt      DateTime?
+  lockedBy      String?
+  lockExpiresAt DateTime?
+  startedAt     DateTime?
+  completedAt   DateTime?
+  failedAt      DateTime?
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+
+  candidate    Candidate          @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  calibrations MonicaCalibration[]
+
+  @@index([candidateId, createdAt])
+  @@index([status, createdAt])
+  @@index([status, lockExpiresAt, lockedAt])
+  @@map("monica_review_jobs")
+}
+
+model MonicaInboxJob {
+  id              String               @id @default(uuid())
+  candidateId     String
+  sourceMessageId String?
+  status          MonicaInboxJobStatus @default(pending)
+  attemptCount    Int                  @default(0)
+  provider        String?
+  errorMessage    String?
+  lockedAt        DateTime?
+  lockedBy        String?
+  lockExpiresAt   DateTime?
+  startedAt       DateTime?
+  completedAt     DateTime?
+  failedAt        DateTime?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  candidate     Candidate              @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  sourceMessage CandidateEmailMessage? @relation(fields: [sourceMessageId], references: [messageId], onDelete: SetNull)
+
+  @@index([candidateId, createdAt])
+  @@index([status, createdAt])
+  @@index([status, lockExpiresAt, lockedAt])
+  @@index([sourceMessageId])
+  @@map("monica_inbox_jobs")
+}
+
+model EmailQueue {
+  id            String    @id @default(uuid())
+  candidateId   String
+  templateKey   String
+  toEmail       String
+  subject       String
+  bodyHtml      String
+  status        EmailQueueStatus @default(pending)
+  autoSend      Boolean   @default(false)
+  scheduledFor  DateTime?
+  approvedBy    String?
+  approvedAt    DateTime?
+  cancelledBy   String?
+  cancelledAt   DateTime?
+  sentAt        DateTime?
+  errorMessage  String?
+  lockedAt      DateTime?
+  lockedBy      String?
+  lockExpiresAt DateTime?
+  createdAt     DateTime  @default(now())
+
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@index([candidateId])
+  @@index([status, autoSend, scheduledFor])
+  @@index([status, lockExpiresAt, lockedAt])
+  @@map("email_queue")
+}
+
+model CandidateEmailMessage {
+  id          String                    @id @default(uuid())
+  candidateId String
+  threadId    String
+  messageId   String                    @unique
+  direction   CandidateMessageDirection
+  fromEmail   String
+  toEmail     String
+  subject     String
+  snippet     String?
+  bodyText    String?
+  bodyHtml    String?
+  occurredAt  DateTime
+  createdAt   DateTime                  @default(now())
+
+  candidate       Candidate             @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  attachments     CandidateEmailAttachment[]
+  replyDrafts     CandidateReplyDraft[]
+  monicaInboxJobs MonicaInboxJob[]
+
+  @@index([candidateId, occurredAt])
+  @@index([threadId, occurredAt])
+  @@map("candidate_email_messages")
+}
+
+model CandidateEmailAttachment {
+  id           String   @id @default(uuid())
+  candidateId  String
+  messageId    String
+  attachmentId String
+  filename     String
+  mimeType     String
+  sizeBytes    Int?
+  storagePath  String
+  createdAt    DateTime @default(now())
+
+  candidate Candidate            @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  message   CandidateEmailMessage @relation(fields: [messageId], references: [messageId], onDelete: Cascade)
+
+  @@unique([messageId, attachmentId])
+  @@index([candidateId, createdAt])
+  @@index([messageId, createdAt])
+  @@map("candidate_email_attachments")
+}
+
+model CandidateReplyDraft {
+  id              String    @id @default(uuid())
+  candidateId     String
+  sourceMessageId String?
+  subject         String
+  bodyText        String
+  status          String    @default("draft")
+  createdBy       String    @default("monica")
+  updatedBy       String?
+  sentAt          DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  candidate     Candidate              @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  sourceMessage CandidateEmailMessage? @relation(fields: [sourceMessageId], references: [messageId], onDelete: SetNull)
+
+  @@index([candidateId, status])
+  @@index([sourceMessageId])
+  @@map("candidate_reply_drafts")
+}
+
+model VeloxHireEvent {
+  id                 String    @id @default(uuid())
+  providerMessageId  String    @unique
+  providerThreadId   String?
+  candidateId        String?
+  candidateName      String
+  candidateEmail     String?
+  assessmentName     String?
+  roleHint           String?
+  interviewScore     Int?
+  proctoringScore    Int?
+  communicationScore Int?
+  summaryText        String?
+  payload            Json
+  status             String    @default("unresolved")
+  matchedAt          DateTime?
+  appliedAt          DateTime?
+  resolvedBy         String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  candidate Candidate? @relation(fields: [candidateId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([candidateId])
+  @@map("velox_hire_events")
+}
+
+model Interviewer {
+  id             String   @id @default(uuid())
+  slug           String   @unique
+  name           String
+  calendarEmail  String
+  roleLabel      String
+  stageScope     String   @default("zia_call,founder_call")
+  platformScope  Platform @default(both)
+  workStartHour  Int      @default(10)
+  workEndHour    Int      @default(19)
+  maxSlotsPerDay Int      @default(2)
+  daysAhead      Int      @default(3)
+  leadHours      Int      @default(24)
+  sortOrder      Int      @default(0)
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+  @@map("interviewers")
+}
+
+model BookedSlot {
+  id              String    @id @default(uuid())
+  interviewerSlug String
+  slotStart       DateTime
+  slotEnd         DateTime
+  status          String    @default("reserved")
+  candidateId     String?
+  candidateEmail  String?
+  stage           String?
+  eventId         String?
+  eventLink       String?
+  reservedAt      DateTime  @default(now())
+  confirmedAt     DateTime?
+  releasedAt      DateTime?
+  releaseReason   String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  candidate Candidate? @relation(fields: [candidateId], references: [id], onDelete: SetNull)
+
+  @@unique([interviewerSlug, slotStart])
+  @@index([status, slotStart])
+  @@index([candidateId])
+  @@map("booked_slots")
+}
+
+model AppSetting {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("app_settings")
+}
+
+model MonicaJobEvent {
+  id         String   @id @default(uuid())
+  jobType    String
+  jobId      String
+  event      String
+  durationMs Int?
+  provider   String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([jobType, jobId])
+  @@index([event, createdAt])
+  @@map("monica_job_events")
+}
+
+model MonicaMemory {
+  id           String    @id @default(uuid())
+  candidateId  String?
+  type         String
+  content      String
+  source       String
+  confidence   Float     @default(1.0)
+  expiresAt    DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  candidate Candidate? @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@index([candidateId, confidence])
+  @@index([type])
+  @@map("monica_memories")
+}
+
+model MonicaCalibration {
+  id                 String    @id @default(uuid())
+  candidateId        String
+  monicaReviewJobId  String?
+  monicaScore        Int?
+  monicaAction       String
+  actualOutcome      String?
+  outcomeStage       String?
+  humanOverride      Boolean   @default(false)
+  overrideDirection  String?
+  feedbackType       String?
+  feedbackNote       String?
+  resolvedAt         DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  candidate       Candidate        @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  monicaReviewJob MonicaReviewJob? @relation(fields: [monicaReviewJobId], references: [id], onDelete: SetNull)
+
+  @@index([candidateId])
+  @@index([monicaAction, resolvedAt])
+  @@map("monica_calibrations")
+}
+
+model MonicaTrustLevel {
+  id               String    @id @default(uuid())
+  actionType       String    @unique
+  mode             String    @default("draft")
+  confidence       Float     @default(0.0)
+  threshold        Float     @default(0.9)
+  totalDecisions   Int       @default(0)
+  correctDecisions Int       @default(0)
+  minDecisions     Int       @default(30)
+  lastComputedAt   DateTime?
+  revokedAt        DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@map("monica_trust_levels")
+}
+
+model MonicaPendingAction {
+  id              String    @id @default(uuid())
+  actionType      String
+  candidateId     String
+  payload         Json
+  reason          String
+  trustConfidence Float
+  status          String    @default("pending")
+  decidedBy       String?
+  decidedAt       DateTime?
+  expiresAt       DateTime
+  createdAt       DateTime  @default(now())
+
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@index([status, expiresAt])
+  @@index([candidateId])
+  @@map("monica_pending_actions")
+}

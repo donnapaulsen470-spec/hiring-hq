@@ -1,0 +1,15 @@
+ALTER TABLE "candidate_background_references"
+  ADD COLUMN IF NOT EXISTS "respondentRoleCompany" TEXT,
+  ADD COLUMN IF NOT EXISTS "workingRelationship" TEXT,
+  ADD COLUMN IF NOT EXISTS "workedTogetherDuration" TEXT,
+  ADD COLUMN IF NOT EXISTS "directlyManagedCandidate" BOOLEAN,
+  ADD COLUMN IF NOT EXISTS "reliabilityRating" INTEGER,
+  ADD COLUMN IF NOT EXISTS "ownershipRating" INTEGER,
+  ADD COLUMN IF NOT EXISTS "communicationRating" INTEGER,
+  ADD COLUMN IF NOT EXISTS "professionalismRating" INTEGER,
+  ADD COLUMN IF NOT EXISTS "roleFitRating" INTEGER,
+  ADD COLUMN IF NOT EXISTS "strengths" TEXT,
+  ADD COLUMN IF NOT EXISTS "improvementAreas" TEXT,
+  ADD COLUMN IF NOT EXISTS "concerns" TEXT,
+  ADD COLUMN IF NOT EXISTS "rehireDecision" TEXT,
+  ADD COLUMN IF NOT EXISTS "rehireDetails" TEXT;

@@ -1,0 +1,3 @@
+ALTER TABLE "email_queue"
+  ADD COLUMN IF NOT EXISTS "cancelledBy" TEXT,
+  ADD COLUMN IF NOT EXISTS "cancelledAt" TIMESTAMP(3);

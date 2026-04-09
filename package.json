@@ -1,0 +1,52 @@
+{
+  "name": "hiring-hq",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "rm -rf .next && prisma generate && next build --webpack && node scripts/copy-css-fallback.mjs",
+    "start": "next start -p ${PORT:-3001}",
+    "worker:cron": "tsx scripts/cron-worker.ts",
+    "lint": "eslint",
+    "worktree:new": "tsx scripts/new-worktree.ts",
+    "prod:status": "tsx scripts/prod-status.ts",
+    "test": "find src deploy -type f \\( -name '*.test.ts' -o -name '*.test.tsx' \\) -print0 | sort -z | xargs -0 tsx --test",
+    "backfill:public-status": "tsx scripts/backfill-public-status-links.ts",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate deploy",
+    "prisma:seed": "tsx prisma/seed.ts",
+    "backfill:role-content": "tsx scripts/backfill-role-page-content.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.16.1",
+    "bcryptjs": "^3.0.3",
+    "clsx": "^2.1.1",
+    "cookie": "^1.1.1",
+    "date-fns": "^4.1.0",
+    "jose": "^6.1.3",
+    "lucide-react": "^0.575.0",
+    "next": "16.1.6",
+    "node-cron": "^4.2.1",
+    "pdf-parse": "^2.4.5",
+    "pdfkit": "^0.17.2",
+    "prisma": "^6.16.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "tailwind-merge": "^3.5.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/pdfkit": "^0.17.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.6",
+    "tailwindcss": "^4",
+    "tsx": "^4.21.0",
+    "typescript": "^5"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  }
+}
