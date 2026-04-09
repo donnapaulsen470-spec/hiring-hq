@@ -129,11 +129,11 @@ function enforceGlobalApiRateLimit(request: NextRequest) {
 function isCsrfRequestBlocked(request: NextRequest) {
   if (!request.nextUrl.pathname.startsWith("/api/")) return false;
   if (SAFE_METHODS.has(request.method.toUpperCase())) return false;
-  if (request.nextUrl.pathname.startsWith("/api/monica/")) return false;
+  if (request.nextUrl.pathname.startsWith("/api/assistant/")) return false;
   if (request.nextUrl.pathname.startsWith("/api/interview-attempts/")) return false;
   if (request.nextUrl.pathname === "/api/health") return false;
 
-  const hasInternalSecret = Boolean(request.headers.get("x-monica-secret") || request.headers.get("x-internal-secret"));
+  const hasInternalSecret = Boolean(request.headers.get("x-assistant-secret") || request.headers.get("x-internal-secret"));
   if (hasInternalSecret) {
     return false;
   }

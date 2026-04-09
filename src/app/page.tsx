@@ -27,32 +27,31 @@ export default async function CareersPage() {
       <section className="border-b border-[#d7e5f8] bg-white">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <h1 className="max-w-4xl text-2xl font-semibold leading-tight text-[#0f172a] sm:text-4xl lg:text-5xl">
-            Build winning performance systems with one of India&apos;s fastest growing D2C agencies.
+            Run a structured hiring process without giving up control.
           </h1>
           <p className="mt-4 max-w-3xl text-sm text-slate-600 sm:text-base lg:text-lg">
-            We are hiring 8 media buyers across Meta and Google. You will work inside pod structures, own outcomes, and grow with
-            strong operating standards.
+            Hiring HQ gives your team a complete pipeline, candidate communication, and configurable modules you can self-host. The open roles below come from the sample company preset so you can explore a realistic setup before customising it.
           </p>
 
           <div className="mt-8 grid gap-3 grid-cols-1 sm:grid-cols-3">
             <div className="rounded-xl border border-[#d7e5f8] bg-[#f8fbff] p-5">
-              <p className="text-xs uppercase tracking-wide text-slate-500">Team</p>
-              <p className="mt-2 text-2xl font-semibold text-[#004AAD]">25+ members</p>
+              <p className="text-xs uppercase tracking-wide text-slate-500">Reference pipeline</p>
+              <p className="mt-2 text-2xl font-semibold text-[#004AAD]">17 stages</p>
             </div>
             <div className="rounded-xl border border-[#d7e5f8] bg-[#f8fbff] p-5">
-              <p className="text-xs uppercase tracking-wide text-slate-500">Ad Spend Managed</p>
-              <p className="mt-2 text-2xl font-semibold text-[#004AAD]">150+ crores yearly</p>
+              <p className="text-xs uppercase tracking-wide text-slate-500">Preset</p>
+              <p className="mt-2 text-2xl font-semibold text-[#004AAD]">Sample company</p>
             </div>
             <div className="rounded-xl border border-[#d7e5f8] bg-[#f8fbff] p-5">
-              <p className="text-xs uppercase tracking-wide text-slate-500">Avg Client Retention</p>
-              <p className="mt-2 text-2xl font-semibold text-[#004AAD]">30 months</p>
+              <p className="text-xs uppercase tracking-wide text-slate-500">Deployment</p>
+              <p className="mt-2 text-2xl font-semibold text-[#004AAD]">Self-hosted</p>
             </div>
           </div>
         </div>
       </section>
 
       <section className="mx-auto mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl font-semibold text-[#0f172a]">Open Roles</h2>
+        <h2 className="text-2xl font-semibold text-[#0f172a]">Open Roles From The Sample Company Preset</h2>
 
         {roles.length === 0 ? (
           <div className="mt-5 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-700">

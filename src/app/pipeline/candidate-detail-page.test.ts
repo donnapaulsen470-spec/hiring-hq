@@ -49,7 +49,7 @@ test("candidate detail page moves notes under profile and renders them as one th
   const introHeadingIndex = source.search(
     />\s*Introduction Call Details\s*<\/h3>/,
   );
-  const monicaHeadingIndex = source.indexOf("Monica&apos;s Candidate Review");
+  const reviewHeadingIndex = source.indexOf("Assistant Candidate Review");
 
   assert.match(source, /buildCandidateNotes/);
   assert.match(
@@ -63,7 +63,7 @@ test("candidate detail page moves notes under profile and renders them as one th
   assert.doesNotMatch(source, />\s*Stage notes\s*</);
   assert.ok(profileHeadingIndex < notesHeadingIndex);
   assert.ok(notesHeadingIndex < introHeadingIndex);
-  assert.ok(notesHeadingIndex < monicaHeadingIndex);
+  assert.ok(notesHeadingIndex < reviewHeadingIndex);
 });
 
 test("candidate detail page keeps the profile visible and removes inline profile editing", () => {

@@ -13,6 +13,7 @@ test("background verification page explains the reference and confidentiality ex
 
   assert.match(source, /We will contact these references directly/i);
   assert.match(source, /References should be people who can speak to your work/i);
-  assert.match(source, /Their responses stay confidential and are reviewed only by Hiring HQ internally/i);
+  assert.match(source, /Their responses stay confidential and are reviewed only by the hiring team/i);
   assert.match(source, /Upload your recent payslips and share 2 professional references/i);
+  assert.doesNotMatch(source, /Monica/i);
 });

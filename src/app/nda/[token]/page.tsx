@@ -70,7 +70,7 @@ export default async function NdaTokenPage({
 
           {expired && !alreadySigned ? (
             <div className="mt-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
-              This link has expired. Please request a fresh NDA link from the Hiring HQ team.
+              This link has expired. Please request a fresh NDA link from the hiring team.
             </div>
           ) : null}
         </section>

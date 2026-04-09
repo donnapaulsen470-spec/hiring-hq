@@ -27,14 +27,14 @@ export function getMonicaInboxDraftState(input: {
   if (latestJob?.status === "pending" || latestJob?.status === "running") {
     return {
       status: "drafting",
-      message: input.hasDraft ? "Monica is updating this draft." : "Monica is drafting a reply.",
+      message: input.hasDraft ? "Assistant is updating this draft." : "Assistant is drafting a reply.",
     };
   }
 
   if (!input.hasDraft && latestJob?.status === "failed") {
     return {
       status: "failed",
-      message: "Monica could not draft a reply. You can reply manually.",
+      message: "Assistant could not draft a reply. You can reply manually.",
     };
   }
 

@@ -58,7 +58,7 @@ const serverSchema = z.object({
   // ── Link secrets ───────────────────────────────────
   NDA_LINK_SECRET: z.string().optional(),
   CALL_LINK_SECRET: z.string().optional(),
-  MONICA_AGENT_SECRET: z.string().optional(),
+  ASSISTANT_AGENT_SECRET: z.string().optional(),
 
   // ── Cron ───────────────────────────────────────────
   ENABLE_CRON: z

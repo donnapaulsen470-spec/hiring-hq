@@ -70,7 +70,7 @@ export default async function BackgroundVerificationPage({
 
           {expired && !alreadySubmitted ? (
             <div className="mt-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
-              This link has expired. Please request a fresh verification link from Monica.
+              This link has expired. Please request a fresh verification link from the hiring team.
             </div>
           ) : null}
         </section>
@@ -84,7 +84,7 @@ export default async function BackgroundVerificationPage({
             <div className="mt-3 rounded-lg border border-[#d7e5f8] bg-[#f8fbff] p-4 text-xs leading-5 text-slate-600">
               <p>We will contact these references directly as part of your background verification.</p>
               <p className="mt-2">References should be people who can speak to your work, reliability, communication, and overall role fit.</p>
-              <p className="mt-2">Their responses stay confidential and are reviewed only by Hiring HQ internally.</p>
+              <p className="mt-2">Their responses stay confidential and are reviewed only by the hiring team.</p>
             </div>
 
             <form action="/api/background-verification/submit" method="post" encType="multipart/form-data" className="mt-4 space-y-4">
@@ -138,7 +138,7 @@ export default async function BackgroundVerificationPage({
 
               <label className="flex items-start gap-3 text-sm text-slate-700">
                 <input type="checkbox" name="accepted" value="1" className="mt-0.5 h-5 w-5 shrink-0" required />
-                I confirm these references and documents are valid, and I understand Hiring HQ will review them only for this hiring process.
+                I confirm these references and documents are valid, and I understand the hiring team will review them only for this hiring process.
               </label>
 
               <button className="w-full rounded-md bg-[#004AAD] px-5 py-3 text-sm font-semibold text-white sm:w-auto" type="submit">

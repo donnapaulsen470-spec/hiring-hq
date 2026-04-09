@@ -1,3 +1,7 @@
+import path from "node:path";
+import process from "node:process";
+import { fileURLToPath } from "node:url";
+
 import bcrypt from "bcryptjs";
 import { PrismaClient, RoleStatus } from "@prisma/client";
 
@@ -6,10 +10,10 @@ import { seedTrustLevels } from "./seed-trust-levels";
 
 const prisma = new PrismaClient();
 
-async function upsertRoleByTitle(role: (typeof DEFAULT_ROLES)[number]) {
-  const existing = await prisma.role.findFirst({ where: { title: role.title } });
+export async function upsertRoleByTitle(prismaClient: PrismaClient, role: (typeof DEFAULT_ROLES)[number]) {
+  const existing = await prismaClient.role.findFirst({ where: { title: role.title } });
   if (existing) {
-    return prisma.role.update({
+    return prismaClient.role.update({
       where: { id: existing.id },
       data: {
         ...role,
@@ -18,7 +22,7 @@ async function upsertRoleByTitle(role: (typeof DEFAULT_ROLES)[number]) {
     });
   }
 
-  return prisma.role.create({
+  return prismaClient.role.create({
     data: {
       ...role,
       status: RoleStatus.open,
@@ -26,17 +30,17 @@ async function upsertRoleByTitle(role: (typeof DEFAULT_ROLES)[number]) {
   });
 }
 
-async function ensureAdminUser() {
+export async function ensureAdminUser(prismaClient: PrismaClient) {
   const adminEmail = process.env.ADMIN_EMAIL ?? "admin@localhost";
   const adminPassword = process.env.ADMIN_PASSWORD ?? "ChangeMe@123";
   const adminName = process.env.ADMIN_NAME ?? "Admin";
   const forceReset = process.env.SEED_FORCE_ADMIN_RESET === "true";
 
-  const existing = await prisma.user.findUnique({ where: { email: adminEmail } });
+  const existing = await prismaClient.user.findUnique({ where: { email: adminEmail } });
 
   if (!existing) {
     const hashed = await bcrypt.hash(adminPassword, 10);
-    await prisma.user.create({
+    await prismaClient.user.create({
       data: {
         email: adminEmail,
         name: adminName,
@@ -56,21 +60,16 @@ async function ensureAdminUser() {
     updateData.password = await bcrypt.hash(adminPassword, 10);
   }
 
-  await prisma.user.update({
+  await prismaClient.user.update({
     where: { id: existing.id },
     data: updateData,
   });
 }
 
-async function main() {
-  await ensureAdminUser();
-
-  for (const role of DEFAULT_ROLES) {
-    await upsertRoleByTitle(role);
-  }
-
+export async function seedBaseData(prismaClient: PrismaClient) {
+  await ensureAdminUser(prismaClient);
   for (const template of DEFAULT_EMAIL_TEMPLATES) {
-    await prisma.emailTemplate.upsert({
+    await prismaClient.emailTemplate.upsert({
       where: { templateKey: template.templateKey },
       update: {
         name: template.name,
@@ -91,22 +90,38 @@ async function main() {
   }
 
   for (const [key, value] of DEFAULT_SETTINGS) {
-    await prisma.appSetting.upsert({
+    await prismaClient.appSetting.upsert({
       where: { key },
       update: { value },
       create: { key, value },
     });
   }
 
-  await seedTrustLevels(prisma);
+  await seedTrustLevels(prismaClient);
 }
 
-main()
-  .then(async () => {
-    await prisma.$disconnect();
-  })
-  .catch(async (error) => {
-    console.error(error);
-    await prisma.$disconnect();
-    process.exit(1);
-  });
+export async function seedSampleCompanyPreset(prismaClient: PrismaClient) {
+  for (const role of DEFAULT_ROLES) {
+    await upsertRoleByTitle(prismaClient, role);
+  }
+}
+
+async function main() {
+  await seedBaseData(prisma);
+}
+
+const executedDirectly = process.argv[1]
+  ? path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+  : false;
+
+if (executedDirectly) {
+  main()
+    .then(async () => {
+      await prisma.$disconnect();
+    })
+    .catch(async (error) => {
+      console.error(error);
+      await prisma.$disconnect();
+      process.exit(1);
+    });
+}

@@ -36,7 +36,7 @@ function trySshRead(target: string, command: string) {
 
 function parseArgs(argv: string[]) {
   const options: Options = {
-    appDir: "/home/hiringhq/BA-Hiring-HQ",
+    appDir: "/home/hiringhq/hiring-hq",
     host: process.env.PROD_HOST?.trim() || "",
     skipFetch: false,
     user: "hiringhq",
@@ -70,7 +70,7 @@ function parseArgs(argv: string[]) {
 
     if (token === "--help" || token === "-h") {
       console.log(
-        "Usage: PROD_HOST=your-server npm run prod:status -- [--host your-server] [--user hiringhq] [--app-dir /home/hiringhq/BA-Hiring-HQ] [--no-fetch]",
+        "Usage: PROD_HOST=your-server npm run prod:status -- [--host your-server] [--user hiringhq] [--app-dir /home/hiringhq/hiring-hq] [--no-fetch]",
       );
       process.exit(0);
     }
@@ -106,7 +106,7 @@ const currentCommit = read("git", ["rev-parse", "HEAD"], repoRoot);
 const localMainCommit = read("git", ["rev-parse", "main"], repoRoot);
 const originMainCommit = read("git", ["rev-parse", "origin/main"], repoRoot);
 
-const deployMetaRaw = sshRead(sshTarget, `cat /home/${options.user}/backups/deploy/monica-hire/current.json`);
+const deployMetaRaw = sshRead(sshTarget, `cat /home/${options.user}/backups/deploy/hiring-hq/current.json`);
 const deployMeta = JSON.parse(deployMetaRaw) as {
   appDir?: string;
   deployedAt?: string;

@@ -13,6 +13,7 @@ test("reference check page uses a structured confidential questionnaire instead 
 
   assert.match(source, /confidential/i);
   assert.match(source, /5 to 7 minutes/i);
+  assert.match(source, /reviewed internally by the hiring team/i);
   assert.match(source, /respondentRoleCompany/);
   assert.match(source, /workingRelationship/);
   assert.match(source, /workedTogetherDuration/);
@@ -28,4 +29,5 @@ test("reference check page uses a structured confidential questionnaire instead 
   assert.match(source, /rehireDecision/);
   assert.match(source, /rehireDetails/);
   assert.match(source, /Would you rehire or recommend/i);
+  assert.doesNotMatch(source, /Monica/i);
 });

@@ -1,10 +1,13 @@
 {
   "name": "hiring-hq",
+  "description": "Self-hosted hiring software with structured pipelines, candidate communication, and configurable AI-assisted workflows.",
   "version": "0.1.0",
   "scripts": {
     "dev": "next dev",
     "build": "rm -rf .next && prisma generate && next build --webpack && node scripts/copy-css-fallback.mjs",
     "start": "next start -p ${PORT:-3001}",
+    "docker:up": "docker compose up --build",
+    "docker:seed:sample": "docker compose exec app npm run prisma:seed:sample",
     "worker:cron": "tsx scripts/cron-worker.ts",
     "lint": "eslint",
     "worktree:new": "tsx scripts/new-worktree.ts",
@@ -14,6 +17,7 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate deploy",
     "prisma:seed": "tsx prisma/seed.ts",
+    "prisma:seed:sample": "tsx prisma/seed-sample-company.ts",
     "backfill:role-content": "tsx scripts/backfill-role-page-content.ts"
   },
   "dependencies": {

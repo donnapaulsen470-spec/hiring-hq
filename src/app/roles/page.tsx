@@ -131,7 +131,7 @@ export default async function RolesPage({
                 <Field
                   label="About Section Title"
                   name="careers_about_title"
-                  value={settings.careers_about_title ?? "About Hiring HQ"}
+                  value={settings.careers_about_title ?? "About SampleCo"}
                   required
                 />
                 <TextAreaField
@@ -139,7 +139,7 @@ export default async function RolesPage({
                   name="careers_about_text"
                   value={
                     settings.careers_about_text ??
-                    "Hiring HQ is a performance marketing agency based in Hyderabad. We manage 150+ crores in annual ad spend across Meta, Google, and Amazon for fast-growing D2C brands."
+                    "SampleCo is a fictional company preset included with Hiring HQ so you can explore a realistic careers site, role detail page, and application flow before replacing the content with your own."
                   }
                   rows={6}
                   required

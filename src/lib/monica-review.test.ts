@@ -12,10 +12,10 @@ import {
 const applyRoutePath = path.join(process.cwd(), "src/app/api/apply/route.ts");
 const scoreRoutePath = path.join(process.cwd(), "src/app/api/candidates/[id]/score/route.ts");
 const cronPath = path.join(process.cwd(), "src/lib/cron.ts");
-const claimRoutePath = path.join(process.cwd(), "src/app/api/monica/reviews/claim/route.ts");
-const completeRoutePath = path.join(process.cwd(), "src/app/api/monica/reviews/[id]/complete/route.ts");
-const failRoutePath = path.join(process.cwd(), "src/app/api/monica/reviews/[id]/fail/route.ts");
-const resumeRoutePath = path.join(process.cwd(), "src/app/api/monica/reviews/[id]/resume/route.ts");
+const claimRoutePath = path.join(process.cwd(), "src/app/api/assistant/reviews/claim/route.ts");
+const completeRoutePath = path.join(process.cwd(), "src/app/api/assistant/reviews/[id]/complete/route.ts");
+const failRoutePath = path.join(process.cwd(), "src/app/api/assistant/reviews/[id]/fail/route.ts");
+const resumeRoutePath = path.join(process.cwd(), "src/app/api/assistant/reviews/[id]/resume/route.ts");
 const monicaReviewPath = path.join(process.cwd(), "src/lib/monica-review.ts");
 
 test("getMonicaReviewDisplayState returns pending when the first review job is still active", () => {
@@ -69,7 +69,7 @@ test("getMonicaReviewDisplayState returns failed when no completed review exists
     rerunInProgress: false,
     score: null,
     summary: null,
-    message: "Monica review failed. Please re-run.",
+    message: "Assistant review failed. Please re-run.",
   });
 });
 

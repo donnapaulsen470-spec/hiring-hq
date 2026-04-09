@@ -8,9 +8,9 @@ import { buildMonicaInboxPrompt, getMonicaInboxDraftState } from "@/lib/monica-i
 const candidateMessagesPath = path.join(process.cwd(), "src/lib/candidate-messages.ts");
 const emailPath = path.join(process.cwd(), "src/lib/email.ts");
 const candidatePagePath = path.join(process.cwd(), "src/app/pipeline/[id]/page.tsx");
-const claimRoutePath = path.join(process.cwd(), "src/app/api/monica/inbox/claim/route.ts");
-const completeRoutePath = path.join(process.cwd(), "src/app/api/monica/inbox/[id]/complete/route.ts");
-const failRoutePath = path.join(process.cwd(), "src/app/api/monica/inbox/[id]/fail/route.ts");
+const claimRoutePath = path.join(process.cwd(), "src/app/api/assistant/inbox/claim/route.ts");
+const completeRoutePath = path.join(process.cwd(), "src/app/api/assistant/inbox/[id]/complete/route.ts");
+const failRoutePath = path.join(process.cwd(), "src/app/api/assistant/inbox/[id]/fail/route.ts");
 
 test("getMonicaInboxDraftState returns drafting when Monica is preparing the first reply", () => {
   const state = getMonicaInboxDraftState({
@@ -20,7 +20,7 @@ test("getMonicaInboxDraftState returns drafting when Monica is preparing the fir
 
   assert.deepEqual(state, {
     status: "drafting",
-    message: "Monica is drafting a reply.",
+    message: "Assistant is drafting a reply.",
   });
 });
 
@@ -32,7 +32,7 @@ test("getMonicaInboxDraftState returns updating when Monica is revising an exist
 
   assert.deepEqual(state, {
     status: "drafting",
-    message: "Monica is updating this draft.",
+    message: "Assistant is updating this draft.",
   });
 });
 
@@ -44,7 +44,7 @@ test("getMonicaInboxDraftState returns failed when Monica could not draft a repl
 
   assert.deepEqual(state, {
     status: "failed",
-    message: "Monica could not draft a reply. You can reply manually.",
+    message: "Assistant could not draft a reply. You can reply manually.",
   });
 });
 

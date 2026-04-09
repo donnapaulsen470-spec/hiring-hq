@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { checkRateLimit, resetRateLimiter, applyMonicaRateLimit } from "./rate-limit.js";
+import { checkRateLimit, resetRateLimiter, applyAssistantRateLimit } from "./rate-limit.js";
 
 describe("checkRateLimit", () => {
   it("allows requests under the limit", () => {
@@ -45,22 +45,22 @@ describe("checkRateLimit", () => {
   });
 });
 
-describe("applyMonicaRateLimit", () => {
+describe("applyAssistantRateLimit", () => {
   it("extracts IP from x-forwarded-for header", () => {
     resetRateLimiter();
-    const req = new Request("https://example.com/api/monica", {
+    const req = new Request("https://example.com/api/assistant", {
       headers: { "x-forwarded-for": "10.0.0.1, 10.0.0.2" },
     });
-    const result = applyMonicaRateLimit(req);
+    const result = applyAssistantRateLimit(req);
     assert.equal(result.allowed, true);
   });
 
   it("falls back to x-real-ip header", () => {
     resetRateLimiter();
-    const req = new Request("https://example.com/api/monica", {
+    const req = new Request("https://example.com/api/assistant", {
       headers: { "x-real-ip": "10.0.0.3" },
     });
-    const result = applyMonicaRateLimit(req);
+    const result = applyAssistantRateLimit(req);
     assert.equal(result.allowed, true);
   });
 });

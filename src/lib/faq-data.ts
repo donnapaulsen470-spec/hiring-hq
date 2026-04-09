@@ -32,8 +32,8 @@ export const HIRING_PROCESS_STEPS: HiringProcessStep[] = [
   },
   {
     key: "founder_call",
-    title: "Founder Call",
-    description: "A conversation with Bhanu or Krishna. Culture, goals, and whether this is the right fit for both sides.",
+    title: "Leadership Call",
+    description: "A conversation with the decision-makers for the role. This is where both sides check fit, ownership, and readiness.",
   },
   {
     key: "background_verification",
@@ -58,7 +58,7 @@ export const HIRING_FAQS: HiringFaqItem[] = [
   },
   {
     question: "Is this remote or in-office?",
-    answer: "Most roles are Hyderabad based, in-office or hybrid. Check the specific role listing for details.",
+    answer: "That depends on the role. Check the specific listing for work mode, location, and any in-person expectations.",
   },
   {
     question: "How is salary decided?",

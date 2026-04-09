@@ -1,6 +1,8 @@
 # Hiring HQ
 
-An opinionated, AI-native hiring pipeline for small teams. Manages candidates from application through offer with AI-assisted screening, structured interviews, NDA workflows, background verification, and configurable multi-stage pipelines.
+Self-hosted hiring system for teams that want control over pipeline, candidate communication, and hiring operations.
+
+Hiring HQ manages applications from intake through offer with a structured 17-stage workflow, AI-assisted screening, interview coordination, NDA handling, background verification, and configurable email automation. The repo ships with a sample company preset so you can run the full product first, then replace the branding, stages, templates, roles, and settings with your own.
 
 ## Stack
 
@@ -9,7 +11,7 @@ An opinionated, AI-native hiring pipeline for small teams. Manages candidates fr
 - **AI**: Pluggable providers — OpenAI (default), Moonshot/Kimi (fallback)
 - **Auth**: JWT (jose + bcryptjs)
 - **Styling**: Tailwind CSS 4
-- **Deployment**: PM2 + Caddy on any VPS (not serverless)
+- **Deployment**: Docker Compose for self-hosted installs, or PM2 + Caddy on any VPS
 
 ## Features
 
@@ -24,24 +26,42 @@ An opinionated, AI-native hiring pipeline for small teams. Manages candidates fr
 
 ## Quick Start
 
+Docker Compose is the default deployment path.
+
 ```bash
-# 1. Clone and install
-git clone https://github.com/niceBhaworsenice/hiring-hq.git
+git clone https://github.com/donnapaulsen470-spec/hiring-hq.git
 cd hiring-hq
-npm install
 
-# 2. Configure
 cp .env.example .env
-# Edit .env — at minimum set DATABASE_URL, BA_JWT_SECRET, OPENAI_API_KEY
+# Edit .env and set BA_JWT_SECRET plus OPENAI_API_KEY
 
-# 3. Database
-npx prisma migrate deploy
-npx prisma db seed
+docker compose up --build -d
+docker compose exec app npm run prisma:seed:sample
 
-# 4. Run
-npm run dev
 # Open http://localhost:3001
-# Login with ADMIN_EMAIL / ADMIN_PASSWORD from your .env
+# Sign in with ADMIN_EMAIL / ADMIN_PASSWORD from .env
+```
+
+Detailed first-run steps and common commands are in [docs/docker-compose.md](/Users/donnapaulsen/Projects/hiring-hq/.worktrees/open-source-release/docs/docker-compose.md).
+
+## What Ships
+
+- **17-stage default pipeline** — from application to hired, with structured checkpoints instead of a blank builder
+- **Sample company preset** — seeded roles, templates, and copy you can replace after first run
+- **AI-assisted workflows** — scoring, interview flows, and draft support that help operators review faster
+- **Candidate operations** — scheduling links, public status pages, NDA signing, audit handling, and background verification
+- **Admin controls** — stage transitions, email templates, settings, trust thresholds, and audit history
+
+## Local Development
+
+If you want to work outside Docker:
+
+```bash
+npm ci
+cp .env.example .env
+npx prisma migrate deploy
+npm run prisma:seed:sample
+npm run dev
 ```
 
 ## Configuration
@@ -60,7 +80,7 @@ Most settings are configurable from the admin UI or directly in the `appSetting`
 | `company_address` | Legal address for NDA documents |
 | `offer_work_location_address` | Office address for offer letters |
 
-See `src/lib/default-data.ts` for the full list of configurable settings.
+See `src/lib/default-data.ts` for the full list of configurable settings. The sample company preset is intended as a reference setup, not a production default.
 
 ## Environment Variables
 
@@ -75,10 +95,17 @@ Optional but recommended:
 - `SLACK_WEBHOOK_URL` — pipeline notifications
 - `NDA_LINK_SECRET` — secure NDA token signing
 - `CALL_LINK_SECRET` — secure call scheduling links
+- `ASSISTANT_AGENT_SECRET` — internal secret for assistant-only API routes if you run the assistant worker outside the main app
 
 ## Deployment
 
-Hiring HQ is designed for VPS deployment with PM2:
+Docker Compose is the default public deployment path. Use it first unless you already have a preferred VPS process model.
+
+- Docker Compose guide: [docs/docker-compose.md](/Users/donnapaulsen/Projects/hiring-hq/.worktrees/open-source-release/docs/docker-compose.md)
+- GitHub Actions to VPS: [docs/github-production-deploy.md](/Users/donnapaulsen/Projects/hiring-hq/.worktrees/open-source-release/docs/github-production-deploy.md)
+- Raw PM2 + Caddy assets: `deploy/`
+
+For manual VPS deployment:
 
 ```bash
 # Build
@@ -90,8 +117,6 @@ pm2 start npm --name hiring-hq -- start
 # Start cron worker (background jobs)
 ENABLE_CRON=true pm2 start npm --name hiring-hq-cron -- run worker:cron
 ```
-
-See `deploy/` for Caddy reverse proxy configs and deployment scripts.
 
 ## Project Structure
 
@@ -110,7 +135,8 @@ src/
     default-data.ts     # Seed data (roles, templates, settings)
 prisma/
   schema.prisma   # Database schema (60+ models)
-  seed.ts         # Database seeding
+  seed.ts         # Base database seed
+  seed-sample-company.ts # Sample company preset
 scripts/          # Operational scripts
 deploy/           # Deployment configs (Caddy, PM2)
 ```

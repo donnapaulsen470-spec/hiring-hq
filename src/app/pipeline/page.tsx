@@ -356,7 +356,7 @@ export default async function PipelinePage({
               <h2 className="text-sm font-semibold uppercase tracking-wide text-amber-800">Unresolved VeloxHire Events</h2>
               <span className="text-xs font-medium text-amber-900">{unresolvedVelox.length} pending</span>
             </div>
-            <p className="mt-1 text-xs text-amber-800">Monica could not map these interview completion emails. Resolve here to patch candidate profiles.</p>
+            <p className="mt-1 text-xs text-amber-800">Assistant could not map these interview completion emails. Resolve here to patch candidate profiles.</p>
 
             <div className="mt-3 space-y-2">
               {unresolvedVelox.map((event) => (
@@ -365,7 +365,7 @@ export default async function PipelinePage({
                   <p className="text-slate-600">{event.assessmentName || "Interview label not provided"}</p>
                   <p className="text-slate-500">Created: {formatDateTimeIST(event.createdAt)}</p>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <form action={`/api/monica/velox-events/${event.id}/resolve`} method="post" className="flex flex-wrap items-center gap-2">
+                    <form action={`/api/assistant/velox-events/${event.id}/resolve`} method="post" className="flex flex-wrap items-center gap-2">
                       <input type="hidden" name="action" value="match" />
                       <select name="candidateId" className="h-8 rounded-md border border-[#c8d9f3] px-2 text-xs">
                         <option value="">Select AI interview candidate</option>
@@ -380,7 +380,7 @@ export default async function PipelinePage({
                       </button>
                     </form>
 
-                    <form action={`/api/monica/velox-events/${event.id}/resolve`} method="post">
+                    <form action={`/api/assistant/velox-events/${event.id}/resolve`} method="post">
                       <input type="hidden" name="action" value="ignore" />
                       <button type="submit" className="rounded-md border border-red-200 px-2 py-1 font-semibold text-red-700">
                         Ignore

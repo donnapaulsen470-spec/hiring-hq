@@ -11,9 +11,10 @@ test("hiring process page exists and renders the onboarding playbook", () => {
   const source = readFileSync(pagePath, "utf8");
 
   assert.match(source, /requireSession/);
-  assert.match(source, /How Hiring Works at Hiring HQ/);
+  assert.match(source, /How the reference hiring system works/);
   assert.match(source, /Hiring flow at a glance/);
   assert.match(source, /Automated by the system/);
   assert.match(source, /Handled manually by the team/);
   assert.match(source, /The system never makes a hiring decision/);
+  assert.doesNotMatch(source, /Note from Bhanu/);
 });

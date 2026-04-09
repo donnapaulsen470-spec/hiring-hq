@@ -21,7 +21,7 @@ export function assertSameOrigin(request: Request) {
     return null;
   }
 
-  const hasInternalSecret = Boolean(request.headers.get("x-monica-secret") || request.headers.get("x-internal-secret"));
+  const hasInternalSecret = Boolean(request.headers.get("x-assistant-secret") || request.headers.get("x-internal-secret"));
   if (hasInternalSecret) {
     return null;
   }
