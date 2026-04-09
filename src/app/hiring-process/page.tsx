@@ -26,11 +26,11 @@ export default async function HiringProcessPage() {
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <section className="overflow-hidden rounded-2xl border border-[#d7e5f8] bg-white shadow-sm">
           <div className="border-b border-[#e6eff9] bg-[linear-gradient(135deg,#ffffff_0%,#f5f9ff_55%,#eef5ff_100%)] px-5 py-6 sm:px-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#004AAD]">Internal Playbook</p>
-            <h1 className="mt-2 text-3xl font-semibold text-[#0f172a] sm:text-4xl">How Hiring Works at Hiring HQ</h1>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#004AAD]">Reference Playbook</p>
+            <h1 className="mt-2 text-3xl font-semibold text-[#0f172a] sm:text-4xl">How the reference hiring system works</h1>
             <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600 sm:text-base">{HIRING_PROCESS_INTRO}</p>
             <div className="mt-5 max-w-4xl rounded-2xl border border-[#c8d9f3] bg-white/90 p-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#004AAD]">Why this exists</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#004AAD]">Why teams use this</p>
               <p className="mt-2 text-sm leading-6 text-slate-700 sm:text-[15px]">{FOUNDER_OPENING_NOTE}</p>
             </div>
           </div>
@@ -205,7 +205,7 @@ export default async function HiringProcessPage() {
           </article>
 
           <article className="rounded-2xl border border-[#d7e5f8] bg-white p-5 shadow-sm sm:p-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#004AAD]">Note from Bhanu</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#004AAD]">Operating note</p>
             <p className="mt-4 text-sm leading-7 text-slate-700">{FOUNDER_CLOSING_NOTE}</p>
           </article>
         </section>

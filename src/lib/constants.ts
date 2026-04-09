@@ -35,7 +35,7 @@ export const STAGE_OPTIONS = PIPELINE_STAGES.filter(
   (stage): stage is ActivePipelineStage => stage !== "hired" && stage !== "rejected",
 );
 /** Static fallback — prefer DB setting "monica_email_account". */
-export const CONTACT_EMAIL = "monica@example.com";
+export const CONTACT_EMAIL = "team@sampleco.local";
 
 const ACTIVE_PIPELINE_STAGES = STAGE_OPTIONS;
 const PIPELINE_STAGE_ORDER = ACTIVE_PIPELINE_STAGES;

@@ -102,8 +102,8 @@ export default async function SettingsPage({
             <div>
               <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-[#004AAD]">Email</h2>
               <div className="grid gap-3 sm:grid-cols-2">
-                <Field label="Monica Email Account" name="monica_email_account" value={settings.monica_email_account ?? CONTACT_EMAIL} />
-                <Field label="Bhanu Alert Email" name="bhanu_alert_email" value={settings.bhanu_alert_email ?? "bhanu@example.com"} />
+                <Field label="Hiring Email Account" name="monica_email_account" value={settings.monica_email_account ?? CONTACT_EMAIL} />
+                <Field label="Escalation Alert Email" name="bhanu_alert_email" value={settings.bhanu_alert_email ?? "ops@sampleco.local"} />
               </div>
               <div className="mt-3">
                 <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-600">Always CC Emails</label>

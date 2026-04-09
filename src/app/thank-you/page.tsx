@@ -21,10 +21,10 @@ export default async function ThankYouPage() {
 
       <div className="mx-auto max-w-5xl space-y-4">
         <div className="rounded-2xl border border-[#d7e5f8] bg-white p-5 text-center shadow-sm sm:p-8">
-          <p className="text-xs uppercase tracking-[0.2em] text-slate-500">Hiring HQ Hiring HQ</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-slate-500">Application received</p>
           <h1 className="mt-3 text-2xl font-semibold text-[#0f172a] sm:text-3xl">Thank you for applying.</h1>
           <p className="mt-4 text-sm text-slate-600">
-            We have received your application. Monica will review your profile and the team will update you on the next step.
+            We have received your application. The hiring team will review your application and update you on the next step.
           </p>
           <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Link

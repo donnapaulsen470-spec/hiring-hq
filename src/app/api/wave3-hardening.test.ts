@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
 const healthRoutePath = path.join(process.cwd(), "src/app/api/health/route.ts");
+const oldAssistantApiPath = path.join(process.cwd(), "src/app/api/monica");
+const assistantApiPath = path.join(process.cwd(), "src/app/api/assistant");
 const previewRoutePath = path.join(process.cwd(), "src/app/api/email-queue/preview/route.ts");
 const attachmentRoutePath = path.join(
   process.cwd(),
@@ -15,19 +17,24 @@ const candidateStageRoutePath = path.join(process.cwd(), "src/app/api/candidates
 const pipelinePagePath = path.join(process.cwd(), "src/app/pipeline/page.tsx");
 const pipelineDetailPagePath = path.join(process.cwd(), "src/app/pipeline/[id]/page.tsx");
 
-test("health route only exposes detailed checks to authenticated Monica agent requests", () => {
+test("health route only exposes detailed checks to authenticated assistant agent requests", () => {
   const source = readFileSync(healthRoutePath, "utf8");
 
-  assert.match(source, /verifyMonicaAgentRequest/);
-  assert.match(source, /if \(!monicaAuth\.ok\) \{/);
+  assert.match(source, /verifyAssistantAgentRequest/);
+  assert.match(source, /if \(!assistantAuth\.ok\) \{/);
   assert.match(
     source,
-    /if \(!monicaAuth\.ok\) \{\s*return NextResponse\.json\(\s*\{\s*ok,\s*service:\s*"ba-hiring-hq",\s*\},\s*\{ status: ok \? 200 : 503 \},\s*\);\s*\}/s,
+    /if \(!assistantAuth\.ok\) \{\s*return NextResponse\.json\(\s*\{\s*ok,\s*service:\s*"ba-hiring-hq",\s*\},\s*\{ status: ok \? 200 : 503 \},\s*\);\s*\}/s,
   );
   assert.match(
     source,
     /return NextResponse\.json\(\s*\{\s*ok,\s*service:\s*"ba-hiring-hq",\s*checks,\s*issues,\s*\},\s*\{ status: ok \? 200 : 503 \},\s*\);/s,
   );
+});
+
+test("assistant agent routes live under a neutral public namespace", () => {
+  assert.equal(existsSync(assistantApiPath), true);
+  assert.equal(existsSync(oldAssistantApiPath), false);
 });
 
 test("email preview route sets a restrictive HTML preview CSP", () => {

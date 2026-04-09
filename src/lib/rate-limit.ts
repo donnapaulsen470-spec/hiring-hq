@@ -79,7 +79,7 @@ export function resetRateLimiter(): void {
   counters.clear();
 }
 
-export function applyMonicaRateLimit(request: Request): { allowed: boolean } {
-  const result = checkRateLimit(request, "monica", { limit: 60, windowMs: ONE_MINUTE });
+export function applyAssistantRateLimit(request: Request): { allowed: boolean } {
+  const result = checkRateLimit(request, "assistant", { limit: 60, windowMs: ONE_MINUTE });
   return { allowed: result.allowed };
 }

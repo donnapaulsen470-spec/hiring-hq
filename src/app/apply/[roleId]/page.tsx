@@ -65,10 +65,10 @@ export default async function RoleApplyPage({
   }
 
   const error = typeof query.error === "string" ? query.error : "";
-  const aboutTitle = settings.careers_about_title?.trim() || "About Hiring HQ";
+  const aboutTitle = settings.careers_about_title?.trim() || "About SampleCo";
   const aboutText =
     settings.careers_about_text?.trim() ||
-    "Hiring HQ is a performance marketing agency based in Hyderabad. We manage 150+ crores in annual ad spend across Meta, Google, and Amazon for fast-growing D2C brands.";
+    "SampleCo is a fictional company preset included with Hiring HQ so you can explore a realistic careers site, role detail page, and application flow before replacing the content with your own.";
 
   return (
     <main className="min-h-screen pb-16">

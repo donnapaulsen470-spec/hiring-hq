@@ -20,4 +20,7 @@ test("thank-you page shows a candidate-safe status link card", () => {
   assert.match(source, /Track your application status/);
   assert.match(source, /\/status\/\$\{statusToken\}/);
   assert.match(source, /public status/i);
+  assert.match(source, /The hiring team will review your application/i);
+  assert.doesNotMatch(source, /Monica/i);
+  assert.doesNotMatch(source, /Hiring HQ Hiring HQ/);
 });

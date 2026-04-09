@@ -33,7 +33,7 @@ export default async function CandidateStatusPage({
             <p className="text-xs font-semibold uppercase tracking-wide text-red-700">Public status link</p>
             <h1 className="mt-2 text-2xl font-semibold text-[#0f172a]">This link is no longer active</h1>
             <p className="mt-3 text-sm text-slate-700">
-              We have issued a newer status link. Please check your latest email or contact the Hiring HQ team for help.
+              We have issued a newer status link. Please check your latest email or contact the hiring team for help.
             </p>
           </section>
 

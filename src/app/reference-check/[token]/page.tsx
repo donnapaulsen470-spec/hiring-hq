@@ -72,7 +72,7 @@ export default async function ReferenceCheckPage({
 
           {expired && !alreadySubmitted ? (
             <div className="mt-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
-              This link has expired. Please ask Monica for a fresh reference check request if needed.
+              This link has expired. Please ask the hiring team for a fresh reference check request if needed.
             </div>
           ) : null}
         </section>
@@ -81,7 +81,7 @@ export default async function ReferenceCheckPage({
           <section className="rounded-xl border border-[#d7e5f8] bg-white p-5">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-[#004AAD]">Confidential reference questionnaire</h2>
             <p className="mt-1 text-xs text-slate-600">
-              This should take around 5 to 7 minutes. Your response stays confidential and will only be reviewed internally by Hiring HQ.
+              This should take around 5 to 7 minutes. Your response stays confidential and will only be reviewed internally by the hiring team.
             </p>
 
             <form action="/api/reference-check/submit" method="post" className="mt-4 space-y-4">

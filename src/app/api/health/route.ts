@@ -6,7 +6,7 @@ import { promisify } from "node:util";
 import { NextResponse } from "next/server";
 
 import { prisma } from "@/lib/db";
-import { verifyMonicaAgentRequest } from "@/lib/monica-auth";
+import { verifyAssistantAgentRequest } from "@/lib/assistant-auth";
 
 const execFileAsync = promisify(execFile);
 const DISK_MIN_FREE_BYTES = 1_000_000_000;
@@ -74,7 +74,7 @@ async function checkDisk(): Promise<CheckResult> {
 
 export async function GET(request: Request) {
   const [db, gog, uploads, disk] = await Promise.all([checkDb(), checkGog(), checkUploads(), checkDisk()]);
-  const monicaAuth = verifyMonicaAgentRequest(request);
+  const assistantAuth = verifyAssistantAgentRequest(request);
 
   const checks = { db, gog, uploads, disk };
   const issues = Object.entries(checks)
@@ -83,7 +83,7 @@ export async function GET(request: Request) {
 
   const ok = issues.length === 0;
 
-  if (!monicaAuth.ok) {
+  if (!assistantAuth.ok) {
     return NextResponse.json(
       {
         ok,

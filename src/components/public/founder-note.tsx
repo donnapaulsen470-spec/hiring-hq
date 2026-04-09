@@ -5,27 +5,26 @@ export function FounderNote() {
     <section className="rounded-2xl border border-[#d7e5f8] bg-white p-5 shadow-sm sm:p-8">
       <div className="mx-auto max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#004AAD]">
-          A note from us
+          Using the sample preset
         </p>
 
         <blockquote className="mt-4 space-y-4 text-sm leading-relaxed text-slate-700 sm:text-base">
           <p>
-            When we started Hiring HQ, we didn&apos;t have a grand vision. We just knew that the
-            agency experience, both as clients and as people who&apos;d worked inside agencies, was
-            mostly terrible. Slow responses. Generic strategies. People who didn&apos;t really
-            understand your business telling you what to do.
+            The sample company preset is here to make the product easier to evaluate. You can open
+            the careers site, review seeded roles, and walk through the end-to-end hiring flow
+            without inventing everything from scratch first.
           </p>
           <p>
-            We wanted to build something different. An agency where the people doing the work
-            actually cared. Where founders felt like they had a partner, not a vendor. Where
-            someone would tell them the truth even when it was uncomfortable.
+            Treat it as a working reference, not a final operating model. Replace the company name,
+            role content, templates, and decision rules with your own before you use it for real
+            hiring.
           </p>
           <p>
-            We&apos;re not perfect. We&apos;re still figuring a lot of this out. But we show up
-            every day trying to earn the trust our clients place in us.
+            The goal is simple. Start with a setup that feels complete, then customise the parts
+            that need to reflect how your team actually hires.
           </p>
           <p className="font-medium text-[#0f172a]">
-            If you&apos;re reading this, you might be the next person we build with.
+            Sample company preset. Real workflow. Your rules.
           </p>
         </blockquote>
 
@@ -38,8 +37,8 @@ export function FounderNote() {
             className="rounded-full"
           />
           <div>
-            <p className="text-sm font-semibold text-[#0f172a]">Bhanu &amp; Krishna</p>
-            <p className="text-xs text-slate-500">Co-founders, Hiring HQ</p>
+            <p className="text-sm font-semibold text-[#0f172a]">Hiring HQ</p>
+            <p className="text-xs text-slate-500">Reference company setup</p>
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFile } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { promisify } from "node:util";
 import path from "node:path";
@@ -24,10 +24,19 @@ test("resolve_target_commit accepts the head of main", async () => {
   assert.match(stdout.trim(), /^[0-9a-f]{40}$/);
 });
 
-test("resolve_target_commit rejects stale ancestor commits by default", async () => {
+test("resolve_target_commit rejects refs that are not deployable from main by default", async () => {
+  const history = execFileSync("git", ["rev-list", "--max-count=2", "origin/main"], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+  })
+    .trim()
+    .split("\n")
+    .filter(Boolean);
+  const rejectedRef = history[1] ?? "0000000000000000000000000000000000000001";
+
   await assert.rejects(
-    resolveTargetCommit("5c7d7f74762dfe350d365687be489adee702c2c7"),
-    /not on origin\/main|behind origin\/main|Deploy origin\/main/i,
+    resolveTargetCommit(rejectedRef),
+    /Could not resolve git ref|not on origin\/main|behind origin\/main|Deploy origin\/main/i,
   );
 });
 

@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+.worktrees
+.env
+coverage
+dist
+tmp
+*.log
+public/app-fallback.css

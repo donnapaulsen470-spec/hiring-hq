@@ -750,12 +750,12 @@ export default async function CandidateDetailPage({
         ) : null}
         {reviewQueued ? (
           <div className="mb-4 rounded-md border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-700">
-            Monica review queued.
+            Assistant review queued.
           </div>
         ) : null}
         {reviewPending ? (
           <div className="mb-4 rounded-md border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-700">
-            Monica review is already in progress.
+            Assistant review is already in progress.
           </div>
         ) : null}
         {sentNow ? (
@@ -1568,7 +1568,7 @@ export default async function CandidateDetailPage({
                     <p className="text-xs text-slate-500">Work Location</p>
                     <p className="mt-1 text-slate-800">
                       {loiDetails?.workLocationAddress ||
-                        "Banjara Hills, Road No. 2, Hyderabad"}
+                        "Set in company settings"}
                     </p>
                   </div>
                 </div>
@@ -1745,7 +1745,7 @@ export default async function CandidateDetailPage({
           <section className="space-y-4">
             <div className="rounded-xl border border-[#d7e5f8] bg-white p-5">
               <h3 className="text-sm font-semibold text-[#0f172a]">
-                Monica&apos;s Candidate Review
+                Assistant Candidate Review
               </h3>
               <p className="mt-2 text-3xl font-semibold text-[#004AAD]">
                 {reviewDisplay.score ?? "-"}
@@ -1759,7 +1759,7 @@ export default async function CandidateDetailPage({
                   </p>
                   {reviewDisplay.rerunInProgress ? (
                     <p className="mt-2 text-xs text-slate-500">
-                      Monica re-run in progress.
+                      Assistant re-run in progress.
                     </p>
                   ) : null}
                 </>
@@ -1777,7 +1777,7 @@ export default async function CandidateDetailPage({
                         className="rounded-md bg-[#004AAD] px-3 py-2 text-xs font-semibold text-white"
                         type="submit"
                       >
-                        Re-run Monica Review
+                        Re-run Assistant Review
                       </button>
                     </form>
                   ) : null}
@@ -1793,7 +1793,7 @@ export default async function CandidateDetailPage({
                     className="rounded-md border border-[#c8d9f3] px-3 py-2 text-xs font-semibold text-[#004AAD]"
                     type="submit"
                   >
-                    Re-run Monica Review
+                    Re-run Assistant Review
                   </button>
                 </form>
               ) : null}

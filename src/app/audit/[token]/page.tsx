@@ -94,7 +94,7 @@ export default async function AuditSubmissionPage({
 
           {expired && !alreadySubmitted ? (
             <div className="mt-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
-              This link has expired. Please contact the Hiring HQ team for a fresh link.
+              This link has expired. Please contact the hiring team for a fresh link.
             </div>
           ) : null}
         </section>

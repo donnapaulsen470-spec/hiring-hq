@@ -7,7 +7,7 @@ export const DEFAULT_EMAIL_TEMPLATES = [
     description: "Thanks for applying",
     subject: "We received your application at {{companyName}}",
     bodyHtml:
-      "<p>Hi {{firstName}},</p><p>I'm {{aiAssistantName}}, the hiring assistant at {{companyName}}. I'm an autonomous AI agent that manages our hiring process — scheduling, updates, and coordination. I try to be accurate, but I can make mistakes, so if anything looks off, just reply to this email and our team will step in.</p><p>Thank you for applying for {{roleTitle}}. I have received your application and will update you within 24 hours.</p><p>You can track your application status here: <a href='{{publicStatusLink}}'>{{publicStatusLink}}</a></p><p>Regards,<br/>{{aiAssistantName}} from {{companyName}}</p>",
+      "<p>Hi {{firstName}},</p><p>I'm {{aiAssistantName}}, the hiring assistant at {{companyName}}. I help with scheduling, updates, and coordination. If anything looks off, reply to this email and the hiring team will step in.</p><p>Thank you for applying for {{roleTitle}}. I have received your application and will update you within 24 hours.</p><p>You can track your application status here: <a href='{{publicStatusLink}}'>{{publicStatusLink}}</a></p><p>Regards,<br/>{{aiAssistantName}} from {{companyName}}</p>",
     variables: ["firstName", "roleTitle", "publicStatusLink"],
   },
   {
@@ -133,7 +133,7 @@ export const DEFAULT_EMAIL_TEMPLATES = [
     description: "Follow-up when references have not responded yet",
     subject: "{{firstName}}, your background verification is waiting on reference responses",
     bodyHtml:
-      "<p>Hi {{firstName}},</p><p>Your background verification is still pending because one or more references have not replied yet.</p><p>Please follow up with them once so we can move your application forward without delay.</p><p>If you need to replace a reference, reply to this email and we will help.</p><p>Regards,<br/>{{aiAssistantName}} from {{companyName}}</p>",
+      "<p>Hi {{firstName}},</p><p>Your background verification is still pending because one or more references have not replied yet.</p><p>Please follow up with them once so we can move your application forward without delay.</p><p>If you need to replace a reference, reply to this email and the hiring team will help.</p><p>Regards,<br/>{{aiAssistantName}} from {{companyName}}</p>",
     variables: ["firstName"],
   },
   {
@@ -327,8 +327,8 @@ export const DEFAULT_ROLES: Array<{
 
 export const DEFAULT_SETTINGS: Array<[string, string]> = [
   // ── Company identity ───────────────────────────────
-  ["company_name", "Acme Corp"],
-  ["company_domain", "example.com"],
+  ["company_name", "SampleCo"],
+  ["company_domain", "sampleco.local"],
   ["company_address", ""],
   ["company_legal_entity", ""],
   ["company_governing_law", ""],
@@ -337,7 +337,7 @@ export const DEFAULT_SETTINGS: Array<[string, string]> = [
 
   // ── AI assistant persona ───────────────────────────
   ["ai_assistant_name", "Aria"],
-  ["ai_assistant_sign_off", "Regards,\nAria from Acme Corp"],
+  ["ai_assistant_sign_off", "Regards,\nAria from SampleCo"],
 
   // ── AI scoring thresholds ──────────────────────────
   ["ai_score_advance_threshold", "60"],
@@ -357,15 +357,15 @@ export const DEFAULT_SETTINGS: Array<[string, string]> = [
   ["default_audit_deadline_days", "5"],
   ["sla_review_hours", "24"],
   ["sla_escalation_hours", "48"],
-  ["monica_email_account", "hiring@example.com"],
-  ["bhanu_alert_email", "admin@example.com"],
+  ["monica_email_account", "team@sampleco.local"],
+  ["bhanu_alert_email", "ops@sampleco.local"],
   ["hiring_email_cc", ""],
 
   // ── Careers page ───────────────────────────────────
-  ["careers_about_title", "About Us"],
+  ["careers_about_title", "About SampleCo"],
   [
     "careers_about_text",
-    "We are a performance marketing team that manages ad spend across Meta, Google, and other platforms for growing brands. We focus on measurable growth outcomes and work in small, high-ownership teams.",
+    "SampleCo is a fictional company preset included with Hiring HQ so you can explore the product, customise the pipeline, and replace the content with your own hiring setup.",
   ],
 
   // ── NDA config ─────────────────────────────────────

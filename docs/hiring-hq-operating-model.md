@@ -1,12 +1,10 @@
 ## Hiring HQ operating model
 
-This document defines who does what, which agents run in the same session, and how production deploys work.
-
-Detailed team SOPs live in [docs/team/README.md](./team/README.md).
+This document explains how the public reference app is structured, what the built-in workflow covers, and where teams should customise it for their own hiring process.
 
 ## Pipeline stages
 
-The full pipeline has 17 stages. Candidates move through them linearly with one branching point after Founder Review.
+The reference app ships with a 17-stage pipeline. Candidates move through it linearly with one branching point after Founder Review.
 
 ### Linear path
 
@@ -24,9 +22,9 @@ From `founder_review`, the reviewer selects one of three paths:
 - **technical_review** — for roles requiring deeper technical validation; leads to background_verification
 - **founder_call_2** — second founder call when open questions remain; leads to background_verification
 
-### Review stages (SLA-tracked)
+### Review stages
 
-These stages have review SLAs (default 24h, escalation at 48h):
+These stages usually benefit from explicit service levels. The default settings use a 24-hour review target and a 48-hour escalation target:
 
 `interview_review`, `zia_review`, `audit_review`, `founder_review`, `technical_review`, `background_verification`
 
@@ -54,56 +52,40 @@ These stages have review SLAs (default 24h, escalation at 48h):
 
 ## Decision authority
 
-- Monica is authorised to make first-pass applied-stage decisions.
-- Current threshold model:
+- The built-in assistant helps with screening, drafting, reminders, and workflow coordination.
+- People stay in control of approvals, rejections, compensation, offers, and final hiring calls.
+- The default scoring thresholds are:
   - `>= 60`: approve from `applied`
   - `40-59`: keep in manual review
   - `< 40`: reject
-- Reviewers can override Monica when context is weak, unusual, or strategically important.
-- Reviewers, interviewers, and leadership own later-stage judgement and final hiring calls.
+- Reviewers can override assistant recommendations whenever the context is unusual or strategically important.
 - After Founder Review, the reviewer selects the next path: Background Verification, Technical Review, or Founder Call 2.
 
-## Team structure
+## Modules in the reference app
 
-- Donna: parent orchestrator for the session. She decides which specialist agents to spawn and keeps the workstream coherent.
-- Asha: analytics specialist. Use her for analytics pages, metric definitions, funnel logic, reporting questions, and analytics UI changes.
-- Ravi: backend, database, and integrations engineer. Use him for app logic across pipeline, templates, roles, settings, background jobs, Prisma, and external integrations.
-- Kiran: reviewer and release captain. He reviews the final diff, checks risk, and is the only agent that should move work towards `main`.
-- Sentinel: deploy and VPS guard. He watches the production workflow, validates health, checks PM2, and confirms rollback readiness.
-- Monica stays inside the product as hiring logic. She is not part of the engineering build team.
+- Candidate intake with resume upload and public status links
+- AI-assisted screening and interview stages
+- NDA acceptance and audit assignment
+- Scheduling for intro, founder, and technical review calls
+- Background verification with structured reference checks
+- Email queueing, reminders, and stage-based communication
+- Reporting pages for hiring flow and conversion visibility
 
-## Same-session model
+## Customisation points
 
-- These agents run under the same parent session through Donna.
-- Not every agent runs on every task.
-- Donna spawns only the agents needed for the work in front of us.
+- Company name, assistant name, colours, and contact details
+- Stage-specific email templates
+- Role copy, assignment templates, and public careers content
+- Scoring thresholds and rubric weights
+- Calendar links, NDA settings, and work-location defaults
 
-### Example: analytics work
+## Production operations
 
-If the task is analytics:
-
-1. Donna scopes the request and pulls current context.
-2. Asha handles the analytics implementation.
-3. Kiran reviews the change once Asha is done.
-4. Sentinel only gets involved if the change merges to `main` and reaches production.
-
-That means the answer to "which agent gets deployed for analytics?" is Asha first, then Kiran for review, then Sentinel after merge if production is involved.
-
-## Deployment process
-
-1. Work starts in the parent session with Donna.
-2. Donna spawns the relevant specialist agent for the task.
-3. The change lands on a working branch. It does not go to production directly.
-4. Kiran reviews the diff and the validation workflow must pass.
-5. The branch is merged into GitHub `main`.
-6. GitHub Actions runs `Validate` on that `main` push.
-7. Sentinel runs `Deploy Production` manually from GitHub `main` during the release window, or for a hotfix.
-8. Sentinel verifies:
-   - `https://localhost:3001`
-   - `http://127.0.0.1:3001/api/health`
-   - `hiring-hq` PM2 process
-   - `~/backups/deploy/monica-hire/current.json`
-9. If production fails, rollback uses `deploy/rollback.sh` or the latest backup bundle.
+- Run validation before every production deploy.
+- Keep production deploys on `main` only.
+- Use the GitHub Actions `Validate` workflow as the merge gate.
+- Run the web app and cron worker as separate processes in production.
+- Keep rollback ready through `deploy/rollback.sh` and the generated backup bundle.
 
 ## Automated email triggers
 
@@ -127,6 +109,6 @@ Rejection emails are mapped by stage group:
 ## Non-negotiables
 
 - Production deploys are main-only.
-- Default production cadence is one planned deploy per day, with an optional second release window for meaningful work.
 - Feature branches never go straight to production.
-- Cron and Monica automation stay explicit. If authority changes, update both code and docs in the same change.
+- Assistant behaviour must stay assistive. If authority changes, update code, tests, and docs in the same change.
+- Public defaults should be treated as a reference preset. Replace them with your own roles, copy, and operating rules before going live.

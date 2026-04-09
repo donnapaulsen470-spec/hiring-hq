@@ -52,5 +52,5 @@ test("manual stage options expose only the valid next founder-review branches", 
 test("shared stage options exclude final outcomes and contact email stays centralised", () => {
   assert.equal(STAGE_OPTIONS.includes("hired"), false);
   assert.equal(STAGE_OPTIONS.includes("rejected"), false);
-  assert.equal(CONTACT_EMAIL, "hiring@example.com");
+  assert.equal(CONTACT_EMAIL, "team@sampleco.local");
 });

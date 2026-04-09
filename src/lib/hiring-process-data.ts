@@ -36,7 +36,7 @@ export const HIRING_PROCESS_PRINCIPLES: HiringPrinciple[] = [
   },
   {
     title: "Human judgement for hiring decisions",
-    body: "Monica can make first-pass applied-stage decisions under Hiring HQ thresholds. Reviewers, interviewers, and leadership own overrides, later-stage judgement, and final hiring calls.",
+    body: "The hiring assistant can recommend next steps under configured thresholds. Reviewers, interviewers, and leadership own overrides, later-stage judgement, and final hiring calls.",
   },
 ];
 
@@ -57,17 +57,17 @@ export const HIRING_PLAYBOOK_STAGES: HiringPlaybookStage[] = [
     automated: [
       "Application capture and profile creation",
       "Role mapping and pipeline entry",
-      "Monica first-pass scoring with threshold-based shortlist, manual-review, or reject routing",
+      "Hiring assistant recommendations with threshold-based shortlist, manual-review, or reject routing",
       "Application received confirmation email",
     ],
     manual: [
       "Override for borderline or exceptional profiles",
       "Review of resumes where context is weak or unusual",
-      "Screening for role-fit quality before deeper assessment when Monica flags ambiguity",
+      "Screening for role-fit quality before deeper assessment when the recommendation is weak or ambiguous",
     ],
-    owner: "Monica",
+    owner: "Hiring assistant",
     supportOwner: "Reviewer",
-    moveForwardWhen: "Monica clears the threshold or a reviewer overrides after manual review.",
+    moveForwardWhen: "The hiring assistant recommends a clear next step or a reviewer overrides after manual review.",
   },
   {
     title: "AI Interview → AI Review",
@@ -212,7 +212,7 @@ export const HIRING_PLAYBOOK_STAGES: HiringPlaybookStage[] = [
 
 export const SYSTEM_HANDLES: string[] = [
   "Application capture and stage tracking",
-  "Monica first-pass applied-stage scoring and threshold-based decisions",
+  "Hiring assistant recommendations for applied-stage routing",
   "Interview invites, reminders, and expiry handling",
   "Completion tracking and automatic sub-stage transitions",
   "Call schedule link generation for Introduction Call, Founder Call, and Founder Call 2",
@@ -238,9 +238,9 @@ export const TEAM_HANDLES: string[] = [
 export const OWNERSHIP_ROWS: OwnershipRow[] = [
   {
     stage: "Apply",
-    primaryOwner: "Monica",
+    primaryOwner: "Hiring assistant",
     supportOwner: "Reviewer",
-    decisionAuthority: "Monica under thresholds, reviewer for overrides",
+    decisionAuthority: "Reviewer, with assistant recommendations",
   },
   {
     stage: "AI Interview → AI Review",
@@ -302,13 +302,13 @@ export const NON_NEGOTIABLES: string[] = [
 ];
 
 export const HIRING_PROCESS_INTRO =
-  "This page explains how our hiring process works, what the system handles, what the team handles, and how decisions move from one stage to the next.";
+  "This page explains how the reference hiring system works, what the system handles, what the team handles, and how decisions move from one stage to the next.";
 
 export const FOUNDER_OPENING_NOTE =
-  "Hiring is not about moving people through stages. It is about building a system that helps us spot the right people faster, with more context, and less chaos. Automation removes admin work. It does not replace judgement. The final call always stays with people.";
+  "A hiring system should reduce noise, not add it. The goal is to give the team enough signal and enough context to move quickly without turning decisions into guesswork. Automation removes admin work. It does not replace judgement.";
 
 export const DECISION_AUTHORITY_CALLOUT =
-  "Monica can make first-pass applied-stage decisions under Hiring HQ thresholds. Reviewers, interviewers, and leadership own overrides, later-stage judgement, and final hiring calls. After Founder Review, the reviewer selects the next path: Background Verification, Technical Review, or a second Founder Call.";
+  "The hiring assistant can recommend next steps under configured thresholds. Reviewers, interviewers, and leadership own approvals, overrides, later-stage judgement, and final hiring calls. After Founder Review, the reviewer selects the next path: Background Verification, Technical Review, or a second Founder Call.";
 
 export const FOUNDER_CLOSING_NOTE =
-  "A hiring process is only useful if it helps us make better decisions with less noise. If this system becomes a checklist with no thinking, it has failed. If it depends on one person remembering everything, it has also failed. The goal is simple. Move fast, stay clear, and identify the right people without chaos.";
+  "A hiring process is only useful if it helps the team make better decisions with less noise. If it becomes a checklist with no thinking, it has failed. If it depends on one person remembering everything, it has also failed. Move fast, stay clear, and keep people in charge of the decision.";

@@ -1,23 +1,23 @@
 const TRAITS = [
   {
-    title: "We say it directly",
+    title: "Clarity beats theatre",
     description:
-      "If something's not working, we say it. If you made a mistake, own it. If you disagree, tell them. No politics, no passive-aggressive Slack messages.",
+      "The sample preset assumes teams value direct communication, clear expectations, and fast feedback over polished but vague process.",
   },
   {
-    title: "Details matter here",
+    title: "Details still matter",
     description:
-      "The difference between good and great is in the details. The naming convention, the creative brief, the way you explain a CPM spike to a client. We notice these things.",
+      "Small things shape hiring quality. Template wording, stage ownership, and review notes all affect whether the next decision is easy or messy.",
   },
   {
-    title: "You own the client",
+    title: "Ownership stays visible",
     description:
-      "Each Brand Lead owns a set of clients, everything from strategy to execution to communication. No account managers relaying messages. The person the client talks to is the person doing the work.",
+      "Every stage should have a clear owner. The person making a decision should have the context they need, not a relay chain of second-hand updates.",
   },
   {
-    title: "We're still figuring it out",
+    title: "Automation supports people",
     description:
-      "We don't have all the answers. If you want to be told exactly what to do, this might not be the place. If you want to build something and grow with it, you'll do well here.",
+      "The built-in assistant can handle reminders, routing, and draft work. People still own judgement, escalation, and final decisions.",
   },
 ] as const;
 

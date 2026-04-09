@@ -13,3 +13,12 @@ test("settings page no longer exposes assessment runtime guidance", () => {
   assert.doesNotMatch(source, /worker:assessment-interviews/);
   assert.doesNotMatch(source, /Velox migration/i);
 });
+
+test("settings page uses neutral email labels for open source packaging", () => {
+  const source = readFileSync(settingsPagePath, "utf8");
+
+  assert.match(source, /Hiring Email Account/);
+  assert.match(source, /Escalation Alert Email/);
+  assert.doesNotMatch(source, /Monica Email Account/);
+  assert.doesNotMatch(source, /Bhanu Alert Email/);
+});

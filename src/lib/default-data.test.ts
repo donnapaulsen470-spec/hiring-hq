@@ -23,7 +23,8 @@ test("all built-in Meta and Google roles include an audit assignment template ke
   }
 });
 
-test("background verification email templates sound like Monica and set clear expectations", () => {
+test("default candidate-facing templates keep the assistant helpful and the hiring team in control", () => {
+  const applicationTemplate = DEFAULT_EMAIL_TEMPLATES.find((template) => template.templateKey === "application_received");
   const candidateTemplate = DEFAULT_EMAIL_TEMPLATES.find(
     (template) => template.templateKey === "background_verification_request",
   );
@@ -34,15 +35,20 @@ test("background verification email templates sound like Monica and set clear ex
     (template) => template.templateKey === "background_verification_pending_candidate",
   );
 
+  assert.equal(Boolean(applicationTemplate), true);
   assert.equal(Boolean(candidateTemplate), true);
   assert.equal(Boolean(referenceTemplate), true);
   assert.equal(Boolean(pendingTemplate), true);
 
-  assert.match(candidateTemplate!.bodyHtml, /Hiring HQ/);
+  assert.match(applicationTemplate!.bodyHtml, /hiring assistant/i);
+  assert.match(applicationTemplate!.bodyHtml, /hiring team will step in/i);
+  assert.doesNotMatch(applicationTemplate!.bodyHtml, /autonomous AI agent/i);
+
   assert.match(candidateTemplate!.bodyHtml, /2 professional references/);
+  assert.match(candidateTemplate!.bodyHtml, /reviewed only internally by \{\{companyName\}\}/);
   assert.match(referenceTemplate!.bodyHtml, /confidential/i);
   assert.match(referenceTemplate!.bodyHtml, /5 to 7 minutes/i);
-  assert.match(referenceTemplate!.bodyHtml, /Hiring HQ/);
+  assert.match(referenceTemplate!.bodyHtml, /\{\{companyName\}\}/);
   assert.match(referenceTemplate!.bodyHtml, /{{roleTitle}}/);
-  assert.match(pendingTemplate!.bodyHtml, /Hiring HQ/);
+  assert.match(pendingTemplate!.bodyHtml, /reply to this email and the hiring team will help/i);
 });

@@ -198,7 +198,7 @@ export function getMonicaReviewDisplayState(input: {
       rerunInProgress: false,
       score: null,
       summary: null,
-      message: "Monica review failed. Please re-run.",
+      message: "Assistant review failed. Please re-run.",
     };
   }
 
@@ -381,7 +381,7 @@ export async function buildMonicaReviewClaimPayload(jobId: string, requestUrl: s
     platform: job.candidate.platform,
   });
   const prompt = buildMonicaReviewPrompt(roleTitle);
-  const resumeUrl = new URL(`/api/monica/reviews/${job.id}/resume`, requestUrl).toString();
+  const resumeUrl = new URL(`/api/assistant/reviews/${job.id}/resume`, requestUrl).toString();
 
   return {
     jobId: job.id,
